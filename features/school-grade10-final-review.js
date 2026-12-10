@@ -4,7 +4,9 @@
  */
 (function(global){
 "use strict";
-const BASE="school/grade-10/final-1", KIND="school-grade10-final-v1";
+const KIND="school-grade10-final-v1";
+const inSchool=()=>hash().startsWith("school/");
+const base=()=>inSchool()?"school/grade-10/final-1":"grade-10/final-1";
 const DATA=global.SchoolGrade10FinalData;
 if(!DATA||!Array.isArray(DATA.exams))throw new Error("Missing Grade 10 final review data");
 const types=["Vocabulary","Grammar","Reading","Writing"];
@@ -12,7 +14,7 @@ const letters="ABCD";
 const pad=n=>String(n).padStart(2,"0");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const root=()=>document.getElementById("pageMount");
-const route=(id,mode="all")=>BASE+"/exam-"+pad(id)+(mode==="all"?"":"/"+mode.toLowerCase());
+const route=(id,mode="all")=>base()+"/exam-"+pad(id)+(mode==="all"?"":"/"+mode.toLowerCase());
 const core=()=>global.LearningCore;
 const hash=()=>global.location.hash.replace(/^#/,"");
 const nav=path=>{global.location.hash=path};
@@ -39,10 +41,10 @@ function ensureStyle(){
  }
 }
 function crumbs(tail=[]){
- const links=[["School","school"],["Lớp 10","school/grade-10"],["Ôn tập cuối học kỳ I",BASE],...tail];
+ const links=[inSchool()?["School","school"]:["Học thêm","tutoring"],["Lớp 10",inSchool()?"school/grade-10":"grade-10"],["Ôn tập cuối học kỳ I",base()],...tail];
  return '<nav class="hsg-p-crumbs" aria-label="Breadcrumb">'+links.map(([title,path],i)=>i===links.length-1?'<span aria-current="page">'+esc(title)+'</span>':'<button type="button" data-sf="route" data-path="'+esc(path)+'">'+esc(title)+'</button><span>›</span>').join("")+'</nav>';
 }
-function intro(title,subtitle,kicker="SCHOOL · GRADE 10"){
+function intro(title,subtitle,kicker=(inSchool()?"SCHOOL":"TUTORING")+" · GRADE 10"){
  return '<header class="hsg-p-intro"><div class="hsg-p-kicker">'+esc(kicker)+'</div><h1>'+esc(title)+'</h1><p>'+esc(subtitle)+'</p></header>';
 }
 function mount(html,handler,keep=false){
@@ -214,7 +216,7 @@ function session(exam,mode){
    tool("Vocabulary review","Review expressions from answered questions.",vocab.size,'<dl class="hsg-f-vocabulary">'+Array.from(vocab.values()).map(([a,b])=>'<div><dt>'+esc(a)+'</dt><dd>'+esc(b)+'</dd></div>').join("")+'</dl>')+
    tool("Answer review","Open any original question.",qs.length,reviewRows(qs))+
    '<section class="hsg-f-extended"><div class="hsg-f-ext-head"><span class="hsg-f-icon" aria-hidden="true">▱</span><div class="hsg-f-row-text"><h2>Extended MCQs</h2><small>Distractor-based vocabulary expansion</small></div></div><p>'+extraDone+'/'+ext.length+' checked · sourced from Google Docs</p>'+button("Start Extended MCQs →","extended","",true,!ext.length)+'</section></section>'+
-   '<p class="sf-note" id="sf-save-status" role="status">'+(s.synced[key]?.remote?"✓ Đã lưu kết quả vào tài khoản":complete?"Kết quả được lưu trên thiết bị; đang đồng bộ nếu có kết nối.":"Tiến độ được lưu trên thiết bị theo tài khoản.")+'</p><footer class="hsg-f-footer">'+button("Retry set","retry")+button(complete?"Answer review":"Continue practice","questions","",true)+goButton("Back to sets",BASE)+'</footer></section>';
+   '<p class="sf-note" id="sf-save-status" role="status">'+(s.synced[key]?.remote?"✓ Đã lưu kết quả vào tài khoản":complete?"Kết quả được lưu trên thiết bị; đang đồng bộ nếu có kết nối.":"Tiến độ được lưu trên thiết bị theo tài khoản.")+'</p><footer class="hsg-f-footer">'+button("Retry set","retry")+button(complete?"Answer review":"Continue practice","questions","",true)+goButton("Back to sets",base())+'</footer></section>';
  }
  function extended(){
   const q=ext[extIndex];if(!q)return results();
@@ -239,7 +241,7 @@ function session(exam,mode){
   syncing=true;
   const entry=s.synced[key]||{submissionId:core().uuid()};s.synced[key]=entry;persist();
   try{
-   await core().submitPractice({category:"school",slug:"grade-10/final-1/exam-"+pad(exam.id)+"/"+mode,submissionId:entry.submissionId,total:m.mc.length,correct:m.right.length,duration:Math.round((Date.now()-(s.startedAt||Date.now()))/1000),details:{writingReviewed:m.wDone.length,writingTotal:m.writing.length,source:"grade10-final-review"}});
+   await core().submitPractice({category:inSchool()?"school":"exam",slug:"grade-10/final-1/exam-"+pad(exam.id)+"/"+mode,submissionId:entry.submissionId,total:m.mc.length,correct:m.right.length,duration:Math.round((Date.now()-(s.startedAt||Date.now()))/1000),details:{writingReviewed:m.wDone.length,writingTotal:m.writing.length,source:"grade10-final-review"}});
    entry.remote=true;
   }catch(e){console.warn("School final review: result queued or unavailable",e);}
   finally{syncing=false;if(safe()){persist();const el=document.getElementById("sf-save-status");if(el)el.textContent=entry.remote?"✓ Đã lưu kết quả vào tài khoản":"Đã lưu tiến độ trên thiết bị; kết quả MCQ chưa đồng bộ."}}
