@@ -67,9 +67,18 @@
       kind:"handler",handler:"renderGrade6Unit3",args:["practice"],source:"features/grade6-unit3.js?v=20261126-unit-workspace-v1",
       dependencies:["content/grade6-unit3-part-a.js?v=20261028-unit3-v3","content/grade6-unit3-part-b.js?v=20261028-unit3-v3"]},
     {id:"grammar-home",route:"grammar",title:"Grammar",category:"grammar-home",kind:"handler",handler:"renderGrammarHome"},
-    {id:"school-home",route:"school",title:"Học trên trường",category:"school-home",kind:"handler",handler:"renderSchoolHome",source:"school-ui.js?v=20261126-motion-v1"},
-    {id:"school-g10-home",route:"school/grade-10",title:"Lớp 10",category:"school-home",kind:"handler",handler:"renderSchoolGrade10",source:"school-ui.js?v=20261126-motion-v1"},
-    {id:"school-g10-midterm1",route:"school/grade-10/midterm-1",title:"Ôn tập giữa kì 1",category:"school-home",kind:"handler",handler:"renderSchoolMidterm1",source:"school-ui.js?v=20261126-motion-v1"},
+    {id:"school-home",route:"school",title:"Học trên trường",category:"school-home",kind:"handler",handler:"renderSchoolHome",source:"school-ui.js?v=20261210-final-review-v1"},
+    {id:"school-g10-home",route:"school/grade-10",title:"Lớp 10",category:"school-home",kind:"handler",handler:"renderSchoolGrade10",source:"school-ui.js?v=20261210-final-review-v1"},
+    {id:"school-g10-midterm1",route:"school/grade-10/midterm-1",title:"Ôn tập giữa kì 1",category:"school-home",kind:"handler",handler:"renderSchoolMidterm1",source:"school-ui.js?v=20261210-final-review-v1"},
+    // Grade 10 final semester review: 20 source exams with shared per-question skill progress.
+    {id:"school-g10-final-1",route:"school/grade-10/final-1",title:"Ôn tập cuối học kỳ I",category:"school-home",kind:"handler",handler:"renderSchoolGrade10Final",source:"features/school-grade10-final-review.js?v=20261210-v1",dependencies:["content/school-grade10-final-review.js?v=20261210-v1"]},
+    ...Array.from({length:20},(_,i)=>i+1).flatMap(n=>["all","vocabulary","grammar","reading","writing"].map(mode=>({
+      id:"school-g10-final-exam-"+String(n).padStart(2,"0")+"-"+mode,
+      route:"school/grade-10/final-1/exam-"+String(n).padStart(2,"0")+(mode==="all"?"":"/"+mode),
+      title:"Ôn tập cuối học kỳ I · Mã đề "+String(n).padStart(2,"0")+(mode==="all"?"":" · "+mode),
+      category:"school",grade:10,kind:"handler",handler:"renderSchoolGrade10Final",args:[n,mode],
+      source:"features/school-grade10-final-review.js?v=20261210-v1",dependencies:["content/school-grade10-final-review.js?v=20261210-v1"]
+    }))),
     // School Grade 10 Units 3/4: original PDF and Mid-Term-style question flow.
     ...[3,4].flatMap(unit=>[
       {id:"school-g10-unit-"+unit,route:"school/grade-10/unit-"+unit,
@@ -126,7 +135,7 @@
     {id:"grade10-midterm",route:"grade-10/mid-term-test",title:"Grade 10 Mid-term Test",category:"exam",grade:10,kind:"handler",handler:"renderG10MidTermHome",source:"grade10-midterm.js?v=20261101-marie-v1"},
     ...Array.from({length:7},(_,i)=>({id:"school-g10-midterm1-set-"+(i+1),
       route:"school/grade-10/midterm-1/set-"+(i+1),title:"Ôn tập giữa kì 1 · Set "+(i+1),
-      category:"school",grade:10,kind:"handler",handler:"renderSchoolSetIntro",source:"school-ui.js?v=20261126-motion-v1",args:[i+1]})),
+      category:"school",grade:10,kind:"handler",handler:"renderSchoolSetIntro",source:"school-ui.js?v=20261210-final-review-v1",args:[i+1]})),
     ...[1,2,3,4,5,6,7].map(n=>({id:"grade10-midterm-test-"+n,route:"grade-10/mid-term-test/test-"+n,
       title:"Grade 10 Mid-term · Test "+n,category:"exam",grade:10,
       kind:"handler",handler:"renderG10MidTermTest",source:"grade10-midterm.js?v=20261101-marie-v1",args:[n]})),
