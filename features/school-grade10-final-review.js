@@ -17,6 +17,11 @@ const core=()=>global.LearningCore;
 const hash=()=>global.location.hash.replace(/^#/,"");
 const nav=path=>{global.location.hash=path};
 const questionLabel=q=>q.type==="Reading"?"Blank ("+q.n+")":q.stem;
+function stemMarkup(q){
+ const text=questionLabel(q),term=q.n===1&&q.type==="Vocabulary"?q.title:"";
+ const at=term?text.toLowerCase().indexOf(term.toLowerCase()):-1;
+ return at<0?esc(text):esc(text.slice(0,at))+"<u>"+esc(text.slice(at,at+term.length))+"</u>"+esc(text.slice(at+term.length));
+}
 const button=(label,action,attr="",primary=false,disabled=false)=>'<button type="button" class="hsg-p-action'+(primary?' primary':'')+'" data-sf="'+esc(action)+'" '+attr+(disabled?' disabled':'')+'>'+esc(label)+'</button>';
 const attr=(name,value)=>'data-'+name+'="'+esc(value)+'" ';
 const goButton=(label,path,primary=false)=>button(label,"route",attr("path",path),primary);
@@ -118,7 +123,8 @@ function detail(q){
  }).join(""));
 }
 function passage(exam,q,s){
- const p=exam.passage||"",i=p.indexOf("\n"),title=i<0?"Reading passage":p.slice(0,i),body=i<0?p:p.slice(i+1);
+ const p=exam.passage||"",i=p.indexOf("\n"),first=i<0?p:p.slice(0,i);
+ const hasTitle=i>0&&first.length<100&&!/[.!?]$|\(\d+\)|_{2,}/.test(first),title=hasTitle?first:"Reading passage",body=hasTitle?p.slice(i+1):p;
  const html=esc(body.replace(/\n/g," ")).replace(/\((18|19|20|21)\)\s*_+/g,(m,n)=>{
   const item=exam.questions.find(x=>x.n===Number(n)),active=Number(n)===q.n;
   const ans=item&&s.checked[item.id]&&active?item.options[letters.indexOf(item.answer)]:m;
@@ -163,7 +169,7 @@ function session(exam,mode){
  const s=state(exam);
  const key=mode;
  let index=Math.max(0,qs.findIndex(q=>q.n===s.index));
- let view=s.completed[key]?"results":"questions",extIndex=0,extReturn="questions";
+ let view=s.completed[key]?"results":"questions",extIndex=0,syncing=false;
  const ext=extendedItems(qs);
  function safe(){return hash()===expected&&core().userId()===owner;}
  function persist(){if(!safe())return;s.index=qs[index]?.n||1;save(exam,s);}
@@ -178,7 +184,7 @@ function session(exam,mode){
  function question(){
   const q=qNow(),done=reviewed(s,q),selected=s.answers[q.id];
   const body=q.type==="Writing"?writingBody(q,s):
-   '<p class="hsg-p-stem">'+esc(questionLabel(q))+'</p>'+
+   '<p class="hsg-p-stem">'+stemMarkup(q)+'</p>'+
    (q.n===1?'<p class="sf-note">Choose the option closest in meaning to the underlined word.</p>':'')+
    options(q,selected,done,"choose")+
    (!done?button("Check answer","check","",true,!selected):'<div class="hsg-full-explanation">'+feedback(q,selected)+detail(q)+miniBlock(q,s)+'</div>');
@@ -229,13 +235,14 @@ function session(exam,mode){
  async function sync(){
   const m=mainScore(s,qs);
   if(!m.mc.length||m.done.length!==m.mc.length||m.checked!==qs.length||s.synced[key]?.remote)return;
-  if(s.synced[key]?.inflight)return;
-  const entry=s.synced[key]||{submissionId:core().uuid()};entry.inflight=true;s.synced[key]=entry;persist();
+  if(syncing)return;
+  syncing=true;
+  const entry=s.synced[key]||{submissionId:core().uuid()};s.synced[key]=entry;persist();
   try{
    await core().submitPractice({category:"school",slug:"grade-10/final-1/exam-"+pad(exam.id)+"/"+mode,submissionId:entry.submissionId,total:m.mc.length,correct:m.right.length,duration:Math.round((Date.now()-(s.startedAt||Date.now()))/1000),details:{writingReviewed:m.wDone.length,writingTotal:m.writing.length,source:"grade10-final-review"}});
    entry.remote=true;
   }catch(e){console.warn("School final review: result queued or unavailable",e);}
-  finally{entry.inflight=false;if(safe()){persist();const el=document.getElementById("sf-save-status");if(el)el.textContent=entry.remote?"✓ Đã lưu kết quả vào tài khoản":"Đã lưu tiến độ trên thiết bị; kết quả MCQ chưa đồng bộ."}}
+  finally{syncing=false;if(safe()){persist();const el=document.getElementById("sf-save-status");if(el)el.textContent=entry.remote?"✓ Đã lưu kết quả vào tài khoản":"Đã lưu tiến độ trên thiết bị; kết quả MCQ chưa đồng bộ."}}
  }
  function handle(action,d){
   if(!safe())return;
