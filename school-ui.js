@@ -157,7 +157,7 @@ function renderSchoolGrade10(){
       <div class="eyebrow">School · Grade 10</div>
       <h1>Lớp 10</h1>
     </div>
-    <div class="section-title"><h2>Ôn tập & các Unit</h2><span>3 mục</span></div>
+    <div class="section-title"><h2>Ôn tập & các Unit</h2><span>4 mục</span></div>
     <div class="exercise-grid">
       <button class="exercise-card" onclick="location.hash='school/grade-10/midterm-1'">
         <div class="exercise-icon">1</div>
@@ -168,6 +168,11 @@ function renderSchoolGrade10(){
           <span class="chip">${esc(data.subtitle)}</span>
           <span class="chip">Immediate feedback</span>
         </div>
+      </button>
+      <button class="exercise-card" onclick="location.hash='school/grade-10/final-1'">
+        <div class="exercise-icon">2</div>
+        <h3>Ôn tập cuối học kỳ I</h3>
+        <div class="meta"><span class="chip">510 questions</span><span class="chip">20 mã đề</span><span class="chip">Full Explanation</span><span class="chip">4 skills</span></div>
       </button>
       <button class="exercise-card" onclick="location.hash='school/grade-10/unit-3'">
         <div class="exercise-icon">3</div>
