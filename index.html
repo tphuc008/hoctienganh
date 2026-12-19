@@ -1130,6 +1130,7 @@ const ACCESS_FUNCTION_URL=SUPABASE_URL+"/functions/v1/access-gate";
 const ACCESS_DEVICE_KEY="hoctienganh_device_id";
 const ACCESS_ACTIVE_KEY="hoctienganh_active_area";
 const ACCESS_HISTORY_KEY="hoctienganh_access_history";
+const accessValidationErrors=Object.create(null);
 function getDeviceId(){
   let id=localStorage.getItem(ACCESS_DEVICE_KEY);
   if(!id){
@@ -1175,7 +1176,11 @@ async function accessRequest(payload){
   });
   let data={};
   try{data=await res.json()}catch(_){}
-  if(!res.ok)throw new Error(data.error||"Không thể xác minh quyền truy cập.");
+  if(!res.ok){
+    const error=new Error(data.error||"Không thể xác minh quyền truy cập.");
+    error.status=res.status;
+    throw error;
+  }
   return data;
 }
 function cachedAccessValid(area,token){
@@ -1188,6 +1193,7 @@ function cacheAccessValid(area,token){
   sessionStorage.setItem("hoctienganh_valid_"+area,JSON.stringify({token,until:Date.now()+30*60*1000}));
 }
 async function validateStoredAccess(area){
+  delete accessValidationErrors[area];
   const stored=getStoredAccess(area);
   if(!stored?.token)return false;
   if(stored.expiresAt&&Date.parse(stored.expiresAt)<=Date.now()){
@@ -1197,10 +1203,16 @@ async function validateStoredAccess(area){
   if(cachedAccessValid(area,stored.token))return true;
   try{
     const data=await accessRequest({action:"validate",area,token:stored.token,deviceId:getDeviceId()});
-    if(data?.ok){cacheAccessValid(area,stored.token);return true}
-  }catch(_){}
-  clearStoredAccess(area);
-  return false;
+    if(data?.ok===true){cacheAccessValid(area,stored.token);return true}
+    if(data?.ok===false){clearStoredAccess(area);return false}
+    throw new Error("Phản hồi xác minh không hợp lệ.");
+  }catch(error){
+    // Only an explicit rejection invalidates a saved grant. Temporary failures
+    // must not erase it, but must not authorize the protected area either.
+    if(error?.status===401){clearStoredAccess(area);return false}
+    accessValidationErrors[area]="Chưa thể xác minh quyền truy cập. Quyền đã lưu vẫn được giữ; vui lòng thử lại.";
+    return false;
+  }
 }
 function setActiveArea(area){
   localStorage.setItem(ACCESS_ACTIVE_KEY,area);
@@ -1485,6 +1497,7 @@ function renderAccessPrompt(area,message=""){
       </div>
       <div id="accessError" style="min-height:24px;margin-top:10px;color:#ef4444">${esc(message)}</div>
       <button class="primary" id="accessSubmitBtn" style="margin-top:6px" onclick="submitAreaPass('${area}')">Xác nhận →</button>
+      ${message&&getStoredAccess(area)?.token?'<button class="secondary" style="margin:6px 0 0 8px" onclick="enterArea(\''+area+'\')">Thử lại quyền đã lưu</button>':""}
       <button class="secondary" style="margin:6px 0 0 8px" onclick="location.hash=''">Quay lại</button>
     </div>`;
   const input=document.getElementById("accessPassInput");
@@ -1509,18 +1522,25 @@ async function submitAreaPass(area){
   const input=document.getElementById("accessPassInput");
   const btn=document.getElementById("accessSubmitBtn");
   const err=document.getElementById("accessError");
-  const passcode=input?.value||"";
+  if(!input||!btn||btn.disabled||!["school","tutoring"].includes(area))return;
+  const initialHash=location.hash;
+  const passcode=input.value||"";
   if(!passcode){if(err)err.textContent="Vui lòng nhập mã truy cập.";return}
-  if(btn){btn.disabled=true;btn.textContent="Đang xác minh…"}
+  btn.disabled=true;btn.textContent="Đang xác minh…";
   if(err)err.textContent="";
   try{
     const data=await accessRequest({action:"login",area,passcode,deviceId:getDeviceId()});
     if(!data?.ok||!data?.token)throw new Error("Không thể tạo quyền truy cập.");
+    // Ignore a stale response if the learner left while verification was pending.
+    if(location.hash!==initialHash||document.getElementById("accessPassInput")!==input)return;
     saveStoredAccess(area,data);
     recordLocalAccess(area);
     cacheAccessValid(area,data.token);
+    delete accessValidationErrors[area];
     setActiveArea(area);
-    location.hash=area;
+    // Assigning the same hash does not dispatch hashchange. enterArea reruns
+    // the authorized router explicitly for that case.
+    await enterArea(area);
   }catch(e){
     if(err)err.textContent=e?.message||"Mã truy cập không đúng.";
     if(input){input.value="";input.focus()}
@@ -1614,9 +1634,8 @@ async function route(){
         pageMount.innerHTML='<div class="empty"><b>Không mở được Học trên trường</b>Vui lòng tải lại trang.</div>';
       }
     }else{
-      clearStoredAccess("school");
       clearActiveArea();
-      renderAccessPrompt("school");
+      renderAccessPrompt("school",accessValidationErrors.school||"");
     }
     return;
   }
@@ -1629,9 +1648,8 @@ async function route(){
       MotionCore.authorize(hash,learnerSession.user?.id);
       MotionCore.commit(hash,pageMount,renderHome);
     }else{
-      clearStoredAccess("tutoring");
       clearActiveArea();
-      renderAccessPrompt("tutoring");
+      renderAccessPrompt("tutoring",accessValidationErrors.tutoring||"");
     }
     return;
   }
@@ -1641,9 +1659,8 @@ async function route(){
     const allowed=await validateStoredAccess("school");
     if(location.hash.replace(/^#/,"")!==hash)return;
     if(!allowed){
-      clearStoredAccess("school");
       clearActiveArea();
-      renderAccessPrompt("school");
+      renderAccessPrompt("school",accessValidationErrors.school||"");
       return;
     }
     setActiveArea("school");
@@ -1653,9 +1670,16 @@ async function route(){
     return;
   }
 
+  const requestedArea=getActiveArea();
   const area=await ensureActiveAccess();
   if(location.hash.replace(/^#/,"")!==hash)return;
-  if(!area){const teacher=await hasTeacherPreviewAccess(learnerSession);if(location.hash.replace(/^#/,"")!==hash)return;MotionCore.commit(hash,pageMount,()=>renderPortal(teacher));return}
+  if(!area){
+    if(requestedArea&&accessValidationErrors[requestedArea]){
+      renderAccessPrompt(requestedArea,accessValidationErrors[requestedArea]);
+      return;
+    }
+    const teacher=await hasTeacherPreviewAccess(learnerSession);if(location.hash.replace(/^#/,"")!==hash)return;MotionCore.commit(hash,pageMount,()=>renderPortal(teacher));return
+  }
   if(area!=="tutoring"){location.hash="school";return}
   MotionCore.authorize(hash,learnerSession.user?.id);
 

@@ -27,6 +27,7 @@ jobs:
         run: |
           node tests/unit8-preview-browser.cjs
           node tests/grade6-unit1-browser.cjs
+          node tests/access-gate-browser.cjs
           node tests/browser-smoke.cjs
           node tests/manifest-browser.cjs
           node tests/lesson-quiz-print-browser.cjs
