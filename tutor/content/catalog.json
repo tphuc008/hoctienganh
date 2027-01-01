@@ -1,0 +1,68 @@
+[
+  {
+    "id": "social-media",
+    "skill": "listening",
+    "title": "Talking about social media",
+    "level": "A2–B1",
+    "file": "listening/social-media.json",
+    "total": 20,
+    "source": "BBC Learning English · Real Easy English",
+    "detail": "Multiple choice · Note completion · True / False",
+    "legacyDraft": {
+      "key": "eph:standalone:social-media:c1KFqXL0I0Q:v1",
+      "encoding": "letter-tf"
+    },
+    "legacyPath": "listening/social-media/",
+    "videoId": "c1KFqXL0I0Q"
+  },
+  {
+    "id": "reflexive-pronouns-sample",
+    "skill": "grammar",
+    "title": "Reflexive pronouns · Bài mẫu",
+    "level": "A2",
+    "file": "grammar/reflexive-pronouns-sample.json",
+    "total": 3,
+    "source": "English Practice Hub · Bài mẫu",
+    "detail": "Pronoun practice"
+  },
+  {
+    "id": "daily-life-vocabulary-sample",
+    "skill": "vocabulary",
+    "title": "Daily life vocabulary · Bài mẫu",
+    "level": "B1",
+    "file": "vocabulary/daily-life-vocabulary-sample.json",
+    "total": 4,
+    "source": "English Practice Hub · Bài mẫu",
+    "detail": "Contextual vocabulary"
+  },
+  {
+    "id": "weekend-reading-sample",
+    "skill": "reading",
+    "title": "A different weekend · Bài mẫu",
+    "level": "A2",
+    "file": "reading/weekend-reading-sample.json",
+    "total": 4,
+    "source": "English Practice Hub · Bài mẫu",
+    "detail": "Reading comprehension"
+  },
+  {
+    "id": "daily-routines-speaking-sample",
+    "skill": "speaking",
+    "title": "Daily routines · Bài mẫu",
+    "level": "A2–B1",
+    "file": "speaking/daily-routines-speaking-sample.json",
+    "total": 2,
+    "source": "English Practice Hub · Bài mẫu",
+    "detail": "Personal questions"
+  },
+  {
+    "id": "weekend-writing-sample",
+    "skill": "writing",
+    "title": "Weekend plans · Bài mẫu",
+    "level": "A2–B1",
+    "file": "writing/weekend-writing-sample.json",
+    "total": 1,
+    "source": "English Practice Hub · Bài mẫu",
+    "detail": "Writing task"
+  }
+]

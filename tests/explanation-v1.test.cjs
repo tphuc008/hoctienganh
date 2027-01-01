@@ -76,7 +76,7 @@ test("V1 covers all non-grammar learning modules without changing their unlock c
  for(const module of ["grade12-reading.js","grade12-robots-reading.js"]){
   const s=read(module);assert.match(s,/if\(!state\.submitted\|\|!window\.ExplanationV1\)/);
  }
- for(const module of ["listening-entertainment.js","listening-news.js"]){
+ for(const module of ["features/listening-engine.js"]){
   const s=read(module);assert.match(s,/if\(!st\.submitted\)return/);
   assert.match(s,/st\.answersVisible&&window\.ExplanationV1/);
  }

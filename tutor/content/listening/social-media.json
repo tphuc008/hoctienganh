@@ -1,0 +1,293 @@
+{
+  "schemaVersion": 1,
+  "id": "social-media",
+  "title": "Talking about social media",
+  "skill": "listening",
+  "level": "A2–B1",
+  "template": "listening-split",
+  "grading": "manual",
+  "feedback": "submit",
+  "source": "BBC Learning English · Real Easy English",
+  "media": {
+    "kind": "youtube",
+    "id": "c1KFqXL0I0Q"
+  },
+  "sourceUrl": "https://www.bbc.co.uk/learningenglish/features/real-easy-english/240621",
+  "instructions": "Watch the conversation twice. Answer the questions as you listen.",
+  "sections": [
+    {
+      "id": "s1",
+      "title": "Multiple choice",
+      "questions": [
+        {
+          "id": "1",
+          "type": "mcq-single",
+          "prompt": "Why does Georgie have mixed feelings about social media?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It helps her learn new things, but it costs a lot."
+            },
+            {
+              "id": "b",
+              "text": "She likes TikTok, but she thinks the videos are boring."
+            },
+            {
+              "id": "c",
+              "text": "It is entertaining, but it is also hard to stop using."
+            }
+          ]
+        },
+        {
+          "id": "2",
+          "type": "mcq-single",
+          "prompt": "What does Neil say about TikTok videos?",
+          "options": [
+            {
+              "id": "a",
+              "text": "He avoids them because he thinks he is too old."
+            },
+            {
+              "id": "b",
+              "text": "He watches them every evening."
+            },
+            {
+              "id": "c",
+              "text": "He sends them to his friends."
+            }
+          ]
+        },
+        {
+          "id": "3",
+          "type": "mcq-single",
+          "prompt": "What does Georgie think about age and TikTok?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Only young people can understand TikTok."
+            },
+            {
+              "id": "b",
+              "text": "You are never too old to enjoy TikTok videos."
+            },
+            {
+              "id": "c",
+              "text": "Older people should use social media less."
+            }
+          ]
+        },
+        {
+          "id": "4",
+          "type": "mcq-single",
+          "prompt": "What does Georgie say about how much social media she uses?",
+          "options": [
+            {
+              "id": "a",
+              "text": "She uses it much less than her friends."
+            },
+            {
+              "id": "b",
+              "text": "She is certain that she uses it too much."
+            },
+            {
+              "id": "c",
+              "text": "She uses it mainly for her job."
+            }
+          ]
+        },
+        {
+          "id": "5",
+          "type": "mcq-single",
+          "prompt": "What is the main reason Georgie uses social media?",
+          "options": [
+            {
+              "id": "a",
+              "text": "To stay in touch with her friends."
+            },
+            {
+              "id": "b",
+              "text": "To learn about new places."
+            },
+            {
+              "id": "c",
+              "text": "To follow famous people."
+            }
+          ]
+        },
+        {
+          "id": "6",
+          "type": "mcq-single",
+          "prompt": "Why does Neil use messaging apps and group chats?",
+          "options": [
+            {
+              "id": "a",
+              "text": "To arrange work meetings."
+            },
+            {
+              "id": "b",
+              "text": "To share photos with his parents."
+            },
+            {
+              "id": "c",
+              "text": "To catch up with friends who live far away."
+            }
+          ]
+        },
+        {
+          "id": "7",
+          "type": "mcq-single",
+          "prompt": "What does “catch up with” mean in this conversation?",
+          "options": [
+            {
+              "id": "a",
+              "text": "To meet someone at a café."
+            },
+            {
+              "id": "b",
+              "text": "To find out what someone has been doing."
+            },
+            {
+              "id": "c",
+              "text": "To call someone when you need help."
+            }
+          ]
+        },
+        {
+          "id": "8",
+          "type": "mcq-single",
+          "prompt": "How does Georgie feel about using her phone less?",
+          "options": [
+            {
+              "id": "a",
+              "text": "She is confident that she will change her habits."
+            },
+            {
+              "id": "b",
+              "text": "She thinks it is not necessary for her."
+            },
+            {
+              "id": "c",
+              "text": "She would like to, but she does not think it will be easy."
+            }
+          ]
+        },
+        {
+          "id": "9",
+          "type": "mcq-single",
+          "prompt": "What does Neil think Georgie should do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Take a break and relax a bit."
+            },
+            {
+              "id": "b",
+              "text": "Spend more time watching TikTok videos."
+            },
+            {
+              "id": "c",
+              "text": "Stop using all social media for a month."
+            }
+          ]
+        }
+      ],
+      "instructions": "Choose the correct letter, A, B or C."
+    },
+    {
+      "id": "s2",
+      "title": "Note completion",
+      "questions": [
+        {
+          "id": "10",
+          "type": "gap-fill",
+          "prompt": "She uses social media when she is ____.",
+          "wordLimit": 1
+        },
+        {
+          "id": "11",
+          "type": "gap-fill",
+          "prompt": "She says it can be very ____.",
+          "wordLimit": 1
+        },
+        {
+          "id": "12",
+          "type": "gap-fill",
+          "prompt": "However, she thinks it can be very ____, and you can {13} a lot of time watching TikTok videos.",
+          "wordLimit": 1
+        },
+        {
+          "id": "13",
+          "type": "gap-fill",
+          "prompt": "However, she thinks it can be very {12}, and you can ____ a lot of time watching TikTok videos.",
+          "wordLimit": 1
+        },
+        {
+          "id": "14",
+          "type": "gap-fill",
+          "prompt": "Her main reason is to stay in ____ with friends.",
+          "wordLimit": 1
+        },
+        {
+          "id": "15",
+          "type": "gap-fill",
+          "prompt": "When she lived in ____, it was a good way to see what her friends in England were doing.",
+          "wordLimit": 1
+        },
+        {
+          "id": "16",
+          "type": "gap-fill",
+          "prompt": "He mainly uses ____ apps and group chats.",
+          "wordLimit": 1
+        },
+        {
+          "id": "17",
+          "type": "gap-fill",
+          "prompt": "He uses them to catch up with friends who live far away and cannot see them in ____.",
+          "wordLimit": 1
+        }
+      ],
+      "instructions": "Complete the notes below. Write ONE WORD ONLY for each answer.",
+      "notes": [
+        {
+          "heading": "Georgie’s social media habits",
+          "rows": [
+            "She uses social media when she is {10}.",
+            "She says it can be very {11}.",
+            "However, she thinks it can be very {12}, and you can {13} a lot of time watching TikTok videos.",
+            "Her main reason is to stay in {14} with friends.",
+            "When she lived in {15}, it was a good way to see what her friends in England were doing."
+          ]
+        },
+        {
+          "heading": "Neil’s social media habits",
+          "rows": [
+            "He mainly uses {16} apps and group chats.",
+            "He uses them to catch up with friends who live far away and cannot see them in {17}."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "True / False",
+      "questions": [
+        {
+          "id": "18",
+          "type": "true-false",
+          "prompt": "Neil usually watches TikTok videos, even though he says he is too old."
+        },
+        {
+          "id": "19",
+          "type": "true-false",
+          "prompt": "Both Georgie and Neil use social media to keep in contact with friends."
+        },
+        {
+          "id": "20",
+          "type": "true-false",
+          "prompt": "Georgie is confident that she will use her phone less in the near future."
+        }
+      ],
+      "instructions": "Decide whether the statements are True (T) or False (F) according to the conversation."
+    }
+  ]
+}

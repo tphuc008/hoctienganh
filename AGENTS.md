@@ -30,3 +30,7 @@ before editing any website print/PDF renderer.
 - Public exercises and permitted Lesson Plans use features/print-design-system.js; HSG retains features/hsg-print-engine.js and features/hsg-print.css with matching A4 tokens.
 - Preserve existing key/detailed-print choices and all protected solution/permission checks. Never embed protected answer content into public repositories.
 - Run print unit tests and render/check the final PDF; a successful GitHub Pages deployment alone is not print quality assurance.
+
+## Exercise Standard V1 — new exercise authoring
+
+Read [docs/EXERCISE-STANDARD-V1.md](docs/EXERCISE-STANDARD-V1.md) before adding or migrating exercises. For a supported type, add JSON and one catalogue entry; **do not create per-exercise HTML, CSS or JavaScript**. Choose a registered template and explicit grading/feedback policy. Keep stable exercise/question IDs, public URLs, existing account ownership and access restrictions. Use LearningCore only for authenticated submissions; standalone Tutor device drafts/exports are not server results. Do not invent missing keys or explanation evidence. Run the schema and browser tests, plus existing regression tests, before publishing. Preserve specialist engines, print and solution permissions.

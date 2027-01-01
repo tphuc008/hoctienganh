@@ -135,13 +135,13 @@
       kind:"handler",handler:"renderSmartReadingExercise",args:["pacific-navigation-and-voyaging"],
       dependencies:["content/reading-pacific-docs.js?v=20261116-doc-import-v3"],
       source:"features/reading-docs-engine.js?v=20261126-motion-v1"},
-    {id:"listening-home",route:"listening",title:"Listening",category:"listening-home",kind:"handler",handler:"renderListeningHome",source:"listening-entertainment.js?v=20261126-motion-v1"},
-    {id:"listening-entertainment-home",route:"listening/entertainment",title:"Entertainment",category:"listening-home",kind:"handler",handler:"renderEntertainment",source:"listening-entertainment.js?v=20261126-motion-v1"},
+    {id:"listening-home",route:"listening",title:"Listening",category:"listening-home",kind:"handler",handler:"renderListeningHome",source:"listening-entertainment.js?v=exercise-v1"},
+    {id:"listening-entertainment-home",route:"listening/entertainment",title:"Entertainment",category:"listening-home",kind:"handler",handler:"renderEntertainment",source:"listening-entertainment.js?v=exercise-v1"},
     {id:"listening-entertainment-habits",route:"listening/entertainment/change-your-life-one-tiny-step-at-a-time",
-      title:"Change Your Life",category:"listening",kind:"handler",handler:"renderEntertainmentVideo",source:"listening-entertainment.js?v=20261126-motion-v1"},
-    {id:"listening-news-home",route:"listening/news",title:"News",category:"listening-home",kind:"handler",handler:"renderNews",source:"listening-news.js?v=20261126-motion-v1"},
+      title:"Change Your Life",category:"listening",kind:"handler",handler:"renderEntertainmentVideo",source:"listening-entertainment.js?v=exercise-v1"},
+    {id:"listening-news-home",route:"listening/news",title:"News",category:"listening-home",kind:"handler",handler:"renderNews",source:"listening-news.js?v=exercise-v1"},
     {id:"listening-news-ai",route:"listening/news/former-openai-employee-ai-might-really-kill-us-all",
-      title:"Former OpenAI employee",category:"listening",kind:"handler",handler:"renderNewsVideo",source:"listening-news.js?v=20261126-motion-v1"},
+      title:"Former OpenAI employee",category:"listening",kind:"handler",handler:"renderNewsVideo",source:"listening-news.js?v=exercise-v1"},
     {id:"grade10-midterm",route:"grade-10/mid-term-test",title:"Grade 10 Mid-term Test",category:"exam",grade:10,kind:"handler",handler:"renderG10MidTermHome",source:"grade10-midterm.js?v=20261101-marie-v1"},
     ...Array.from({length:7},(_,i)=>({id:"school-g10-midterm1-set-"+(i+1),
       route:"school/grade-10/midterm-1/set-"+(i+1),title:"Ôn tập giữa kì 1 · Set "+(i+1),
@@ -223,6 +223,8 @@
   // Only a legacy renderer's true prerequisites are loaded, in their original order.
   // All routes for a renderer share this mapping; pages remain declarative.
   const handlerDependencies=Object.freeze({
+    "listening-entertainment.js":["core/exercises/registry.js?v=1","core/exercises/grading.js?v=1","features/listening-engine.js?v=1"],
+    "listening-news.js":["core/exercises/registry.js?v=1","core/exercises/grading.js?v=1","features/listening-engine.js?v=1"],
     "school-ui.js":["school-grade10-midterm1.js","school-grade10-explanations.js"],
     "grade10-midterm.js":[
       "grade10-midterm-data.js?v=20261022-clean-v2","grade10-midterm-explanations.js?v=20261022-clean-v1",

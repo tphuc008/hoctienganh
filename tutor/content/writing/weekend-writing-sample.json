@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "weekend-writing-sample",
+  "title": "Weekend plans · Bài mẫu",
+  "skill": "writing",
+  "level": "A2–B1",
+  "template": "writing-practice",
+  "grading": "manual",
+  "feedback": "submit",
+  "instructions": "Write a short message to a friend. Review and share your answer with your teacher.",
+  "sections": [
+    {
+      "id": "s1",
+      "title": "Writing task",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "writing-task",
+          "prompt": "Invite a friend to do something with you next weekend. Write 60–80 words.",
+          "clues": [
+            "Suggest an activity",
+            "Say when and where to meet",
+            "Explain why you think your friend will enjoy it"
+          ],
+          "wordLimit": 80
+        }
+      ]
+    }
+  ]
+}

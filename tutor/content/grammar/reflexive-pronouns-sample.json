@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "id": "reflexive-pronouns-sample",
+  "title": "Reflexive pronouns · Bài mẫu",
+  "skill": "grammar",
+  "level": "A2",
+  "template": "focus-mode",
+  "grading": "auto",
+  "feedback": "immediate",
+  "instructions": "Choose or enter the correct pronoun.",
+  "sections": [
+    {
+      "id": "s1",
+      "title": "Pronoun practice",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq-single",
+          "prompt": "She taught ___ to play the guitar.",
+          "options": [
+            {
+              "id": "a",
+              "text": "her"
+            },
+            {
+              "id": "b",
+              "text": "hers"
+            },
+            {
+              "id": "c",
+              "text": "herself"
+            },
+            {
+              "id": "d",
+              "text": "she"
+            }
+          ],
+          "answer": "c",
+          "explanationStatus": "draft",
+          "explanation": "Use herself because the subject and object refer to the same woman."
+        },
+        {
+          "id": "q2",
+          "type": "gap-fill",
+          "prompt": "The children made the sandwiches by ___.",
+          "answer": [
+            "themselves"
+          ],
+          "explanation": "The plural subject the children takes themselves.",
+          "explanationStatus": "draft"
+        },
+        {
+          "id": "q3",
+          "type": "mcq-single",
+          "prompt": "I cut ___ while cooking.",
+          "options": [
+            {
+              "id": "a",
+              "text": "myself"
+            },
+            {
+              "id": "b",
+              "text": "me"
+            },
+            {
+              "id": "c",
+              "text": "mine"
+            },
+            {
+              "id": "d",
+              "text": "my"
+            }
+          ],
+          "answer": "a",
+          "explanationStatus": "draft",
+          "explanation": "The speaker is both the subject and the object of cut."
+        }
+      ]
+    }
+  ]
+}

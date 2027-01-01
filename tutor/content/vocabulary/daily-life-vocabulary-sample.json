@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "id": "daily-life-vocabulary-sample",
+  "title": "Daily life vocabulary · Bài mẫu",
+  "skill": "vocabulary",
+  "level": "B1",
+  "template": "focus-mode",
+  "grading": "auto",
+  "feedback": "immediate",
+  "sections": [
+    {
+      "id": "s1",
+      "title": "Contextual vocabulary",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq-single",
+          "prompt": "I am really ___ cooking; I try a new recipe every weekend.",
+          "options": [
+            {
+              "id": "a",
+              "text": "into"
+            },
+            {
+              "id": "b",
+              "text": "interested"
+            },
+            {
+              "id": "c",
+              "text": "keen"
+            },
+            {
+              "id": "d",
+              "text": "fond"
+            }
+          ],
+          "answer": "a",
+          "solution": {
+            "quickReason": "Be into + noun/V-ing means to enjoy or be very interested in an activity. The other choices need a preposition that is missing.",
+            "evidence": [
+              "The blank is followed directly by cooking, and trying recipes regularly indicates enjoyment."
+            ],
+            "analysis": [
+              {
+                "id": "a",
+                "text": "Be into + V-ing is a complete informal pattern that expresses enthusiasm."
+              },
+              {
+                "id": "b",
+                "text": "Interested requires in before an activity: interested in cooking."
+              },
+              {
+                "id": "c",
+                "text": "Keen normally takes on + V-ing in this context: keen on cooking."
+              },
+              {
+                "id": "d",
+                "text": "Fond requires of before an activity: fond of cooking."
+              }
+            ],
+            "examples": [
+              {
+                "id": "a",
+                "en": "I am really into photography.",
+                "vi": "Tôi rất thích nhiếp ảnh."
+              },
+              {
+                "id": "b",
+                "en": "She is interested in history.",
+                "vi": "Cô ấy quan tâm đến lịch sử."
+              },
+              {
+                "id": "c",
+                "en": "He is keen on cycling.",
+                "vi": "Anh ấy rất thích đạp xe."
+              },
+              {
+                "id": "d",
+                "en": "They are fond of classical music.",
+                "vi": "Họ yêu thích nhạc cổ điển."
+              }
+            ]
+          }
+        },
+        {
+          "id": "q2",
+          "type": "word-formation",
+          "root": "COMMUNICATE",
+          "prompt": "Good ___ helps a team work together.",
+          "answer": [
+            "communication"
+          ],
+          "explanationStatus": "needs_review"
+        },
+        {
+          "id": "q3",
+          "type": "trio",
+          "prompt": "Find one word that completes all three sentences.",
+          "sentences": [
+            "Please ___ time for your family.",
+            "It is easy to ___ mistakes when you rush.",
+            "Can you ___ a decision today?"
+          ],
+          "answer": [
+            "make"
+          ],
+          "explanationStatus": "needs_review"
+        },
+        {
+          "id": "q4",
+          "type": "matching",
+          "prompt": "Choose the meaning of \"swamped\".",
+          "options": [
+            {
+              "id": "a",
+              "text": "Very busy"
+            },
+            {
+              "id": "b",
+              "text": "Very sleepy"
+            },
+            {
+              "id": "c",
+              "text": "Very excited"
+            }
+          ],
+          "answer": "a",
+          "explanationStatus": "needs_review"
+        }
+      ]
+    }
+  ]
+}
