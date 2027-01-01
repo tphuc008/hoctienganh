@@ -98,8 +98,16 @@ const assert=require("node:assert/strict");
   console.log("TOPIC 21 MASTERY + REVIEW: OK");
   await page.locator('.g21-tabs [data-g21="tab"][data-tab="learn"]').click();
   await page.setViewportSize({width:1600,height:900});
-  const wide=await page.evaluate(()=>document.querySelector(".g21-main").getBoundingClientRect().width);
-  assert.ok(wide>=desktopLayout.mainWidth&&wide<=1200,"Wide desktop should use the workspace without excessively long lines");
+  const wide=await page.evaluate(()=>{
+    const layout=document.querySelector(".g21-layout"),rail=document.querySelector(".g21-reader-rail"),main=document.querySelector(".g21-main");
+    return {layout:layout.getBoundingClientRect().width,rail:rail.getBoundingClientRect().width,main:main.getBoundingClientRect().width,
+      gap:parseFloat(getComputedStyle(layout).columnGap),overflow:document.documentElement.scrollWidth>innerWidth+3};
+  });
+  // Interface Standard caps the whole reader at 980px. At wide breakpoints,
+  // the outline and gap grow, so the reader may be slightly narrower.
+  assert.ok(wide.layout>=900&&wide.layout<=982&&wide.main>=600&&wide.main>=wide.rail*2
+    &&Math.abs(wide.layout-wide.rail-wide.gap-wide.main)<3&&!wide.overflow,
+    "Wide desktop should fill the bounded two-column reader: "+JSON.stringify(wide));
   console.log("TOPIC 21 WIDE DESKTOP WORKSPACE: OK");
   await page.setViewportSize({width:390,height:844});
   await page.reload({waitUntil:"domcontentloaded"});
