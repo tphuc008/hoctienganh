@@ -12,7 +12,11 @@ function bootData(){
   return browser.GrammarTopic21Data;
 }
 function bootStudio(){
-  const data=bootData();
+  const browser={}; const files=[
+    "data","explanations","interactions","upgrade","review-refinements","example-bank","review-set1","review-set2","explanation-v2","learn-v1"
+  ];
+  for(const file of files)vm.runInNewContext(fs.readFileSync(path.join(root,"content/grammar-topic21-"+file+".js"),"utf8"),{window:browser});
+  const data=browser.GrammarTopic21Data;
   const cache=new Map(),listeners={};
   const mount={style:{},innerHTML:"",contains(){return true},addEventListener(kind,fn){listeners[kind]=fn;}};
   const windowStub={GrammarTopic21Data:data,scrollY:0,scrollTo(){}};
@@ -76,26 +80,26 @@ test("Learn presents two reasoning steps and no solution before final answer",()
   assert.doesNotMatch(t.mount.innerHTML,/Câu hoàn chỉnh \/ Đáp án đúng/);
   t.click("answer",{kind:"guided",id:q.id,index:String(q.correct)});
   assert.match(t.mount.innerHTML,/Chính xác/);
-  assert.match(t.mount.innerHTML,/Xem lời giải chi tiết/);
-  assert.match(t.mount.innerHTML,/1\. Nhìn dấu hiệu trong câu/);
+  assert.match(t.mount.innerHTML,/Xem giải thích chi tiết/);
+  assert.match(t.mount.innerHTML,/Phân tích từng lựa chọn A–D/);
   assert.ok([...t.cache.values()].some(v=>v.includes('"correct":true')));
   t.click("guided-next",{section:t.data.sections[0].id});
   assert.match(t.mount.innerHTML,/l1q2/);
 });
-test("Independent practice withholds feedback until submission, then clinic identifies errors",()=>{
+test("Independent practice gives immediate per-question feedback, then clinic identifies errors",()=>{
   const t=bootStudio();
   t.click("tab",{tab:"practice"});
-  assert.doesNotMatch(t.mount.innerHTML,/Quy tắc cần nhớ:/);
-  assert.doesNotMatch(t.mount.innerHTML,/Vì sao các đáp án khác sai/);
+  assert.doesNotMatch(t.mount.innerHTML,/g21-feedback (good|bad)/);
+  assert.doesNotMatch(t.mount.innerHTML,/Phân tích từng lựa chọn A–D/);
   const first=t.data.practice[0];
   const wrong=[0,1,2,3].find(x=>x!==first.correct);
   t.data.practice.forEach((q,i)=>t.click("answer",{kind:"practice",id:q.id,index:String(i===0?wrong:q.correct)}));
-  assert.doesNotMatch(t.mount.innerHTML,/Quy tắc cần nhớ:/);
-  assert.doesNotMatch(t.mount.innerHTML,/Vì sao các đáp án khác sai/);
+  assert.match(t.mount.innerHTML,/g21-feedback bad/);
+  assert.match(t.mount.innerHTML,/Phân tích từng lựa chọn A–D/);
   t.click("submit",{kind:"practice"});
   assert.match(t.mount.innerHTML,/KẾT QUẢ PRACTICE/);
-  assert.match(t.mount.innerHTML,/Quy tắc cần nhớ/);
-  assert.match(t.mount.innerHTML,/Vì sao các đáp án khác sai/);
+  assert.match(t.mount.innerHTML,/g21-feedback bad/);
+  assert.match(t.mount.innerHTML,/Phân tích từng lựa chọn A–D/);
   t.click("tab",{tab:"clinic"});
   assert.match(t.mount.innerHTML,/Repair question/);
   assert.match(t.mount.innerHTML,/Cơ chế đảo trợ động từ/);
@@ -104,7 +108,7 @@ test("Independent practice withholds feedback until submission, then clinic iden
   t.click("detective-answer",{id:"e01",index:"0"});
   assert.match(t.mount.innerHTML,/Bạn đã sửa đúng lỗi/);
 });
-test("Final mastery requires 8/10 plus essential skills; answer positions are shuffled for display",()=>{
+test("Final mastery requires passing threshold plus essential skills; answer positions are shuffled for display",()=>{
   const t=bootStudio();
   t.click("tab",{tab:"mastery"});
   const q=t.data.mastery[0];
@@ -113,9 +117,9 @@ test("Final mastery requires 8/10 plus essential skills; answer positions are sh
   assert.equal((markup[1].match(/data-kind="mastery"/g)||[]).length,4);
   t.data.mastery.forEach(q=>t.click("answer",{kind:"mastery",id:q.id,index:String(q.correct)}));
   t.click("submit",{kind:"mastery"});
-  assert.match(t.mount.innerHTML,/Đạt chuẩn thử nghiệm/);
+  assert.match(t.mount.innerHTML,/Đạt chuẩn · Sang phần ôn tập/);
   t.click("tab",{tab:"review"});
-  assert.match(t.mount.innerHTML,/Review 1/);
+  assert.match(t.mount.innerHTML,/REVIEW · 2 SETS/);
 });
 test("Production teacher route validates role before loading the Topic 21 feature",()=>{
   const html=fs.readFileSync(path.join(root,"index.html"),"utf8");

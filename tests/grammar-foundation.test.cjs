@@ -69,7 +69,7 @@ for(const n of [1,2,3,4,6,7,8]){
       topicNum:n,heroVi:"Kiểm tra",heroEn:"Testing",subtitle:"Foundation preview",
       beforeLabel:"Câu gốc / lỗi thường gặp",afterLabel:"Câu đúng",reviewCount:24
     });
-    const click=(action,dataset={})=>mount.click({target:{closest(){return {dataset:{g21:action,...dataset}};}}});
+    const click=(action,dataset={})=>mount.click({target:{closest(selector){return selector==="[data-g21]"?{dataset:{g21:action,...dataset}}:null;}}});
     studio.open(topicRoute.slice(1),{user:{id:"foundation-teacher"}});
     assert.match(mount.innerHTML,/1\. Ý nghĩa & cách dùng/);
     assert.match(mount.innerHTML,/4\. Ví dụ đối chiếu/);
@@ -96,7 +96,7 @@ for(const n of [1,2,3,4,6,7,8]){
 }
 test("Foundation routes are teacher protected and the library exposes both entries",()=>{
   const html=read("index.html"),lib=read("features/grammar-library.js");
-  assert.ok(html.includes("topic-(?:1|2|3|4|5|6|7|8|19|21|22)"));
+  assert.ok(html.includes("topic-(?:1|2|3|4|5|6|7|8|9|10|11|19|21|22)"));
   assert.ok(html.includes("content/grammar-topic1.js"));
   assert.ok(html.includes("content/grammar-topic2.js"));
   assert.ok(html.includes("content/grammar-topic7.js"));
@@ -108,5 +108,5 @@ test("Foundation routes are teacher protected and the library exposes both entri
   assert.ok(html.includes("content/grammar-topic6.js"));
   assert.ok(html.includes("content/grammar-foundation-explanations.js"));
   assert.ok(html.indexOf("await hasTeacherPreviewAccess(learnerSession)")<html.indexOf("await renderTeacherGrammarNew(hash,learnerSession)"));
-  assert.ok(lib.includes("available:[1,2,3,4,5,6,7,8,19,21,22]"));
+  assert.ok(lib.includes("available:[1,2,3,4,5,6,7,8,9,10,11,19,21,22]"));
 });

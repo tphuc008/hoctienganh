@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - main
+      - exercise-standard-preview
       - feat/interface-performance-20261020
       - feat/unified-history-streak-20261020
       - feat/shared-quiz-lifecycle-20261020

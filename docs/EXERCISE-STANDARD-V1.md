@@ -74,10 +74,17 @@ A type is not a layout. Select a template based on the learning activity, not an
 | HSG Word Formation | features/word-formation.js | WordFormationBank, word families |
 | Reading Smart V2 | features/reading-docs-engine.js | SMART_READING_BANK, timed submission |
 | Listening main | features/listening-engine.js | original PARTS, LearningCore.attachListening, per-part |
+| Grade 6 Units 1–3 | features/grade6-unit-engine.js | per-unit data + configuration; same LearningCore draft keys |
 | School/exams | existing ContentManifest handlers, HSGPartSystem and HSGWorkspaceV1 | preserve access and scoring |
 | Tutor | core/exercises + ui/templates + tutor/content | standardized schema, local drafts |
 
-The registry is not permission to convert all legacy data blindly. Use existing optimized engines in their families; migrate a renderer only after matching behavior, existing route/DOM identifiers, draft and submission contract. Shared legacy Listening is the first real deduplication; old Reading/HSG and teacher-specific modes keep their proven engines. No change to print/export PDF policies.
+The registry is not permission to convert all legacy data blindly. Use existing optimized engines in their families; migrate a renderer only after matching behavior, existing route/DOM identifiers, draft and submission contract. Shared legacy Listening and the Grade 6 worksheet engine are migrated; old Reading/HSG and teacher-specific modes keep their proven engines. No change to print/export PDF policies.
+
+## Grade 6 shared legacy engine (Phase 7)
+- Use `Grade6UnitEngine.create(config)` rather than copying a renderer. Unit 1–3 keep the existing wrappers, data files, public route IDs, selectors, and LearningCore draft keys (`grade6/grade6-unit-N`).
+- Unit configuration declares `unit`, `title`, `exampleMode` (translation or meaning), optional IPA overrides, and optional structured grammar comparison. Question banks retain their original `kind/q/o/a/answers` data format. New worksheets should use the same engine or the standardized Tutor format, not duplicate UI code.
+- The engine owns all tabs, search, answer capture, grading, explanations (including exact source evidence), independent practice sets, reset, and shared styles. Incomplete multi-slot answers cannot be checked after a reload. Ambiguous keys, transformations and essays remain ungraded.
+- Run `npm test` plus the Chromium Grade 6 journey before modifying any shared behavior. CI runs on the preview branch before promoting to main.
 
 ## Authoring checklist
 1. Identify type + template + grading. Reuse existing type IDs.

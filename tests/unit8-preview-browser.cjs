@@ -49,7 +49,7 @@ const assert=require("node:assert/strict");
       assert.match(await page.locator(".uw-card").nth(spec.set-1).innerText(),/20 câu/);
       await open("grade-12/unit-88/vocabulary-practice-"+spec.set,".exercise-intro");
       assert.match(await page.locator(".exercise-intro").innerText(),new RegExp(spec.title));
-      assert.match(await page.locator(".exercise-intro").innerText(),/20 questions/);
+      assert.match(await page.locator(".exercise-intro").innerText(),/20 câu/);
       await page.locator(".exercise-intro button.primary").click();
       await page.locator("#quizShell").waitFor({state:"visible",timeout:12000});
       for(let i=0;i<20;i++){

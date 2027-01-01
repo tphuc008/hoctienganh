@@ -23,7 +23,7 @@ test("Google Docs headings become independent explanation records",()=>{
  assert.equal(records[0].docAnswer,"C");
  assert.match(records[0].logic,/Nghiên cứu/);
  assert.match(records[0].evidence,/Passage viết/);
- assert.match(records[0].traps,/khẳng định/);
+ assert.equal(records[0].traps,"Không đồng nhất giả thuyết với kết luận đã được chứng minh.");
 });
 test("A case-only difference is an exact verified quote, not a guessed location",()=>{
  const anchors=findAnchors(lesson().paragraphs,doc()[4].text);

@@ -26,6 +26,8 @@ function boot(extraBank={}){
  vm.runInNewContext(read("content/hsg-tinh/practice-bank.js"),context);
  vm.runInNewContext(read("content/hsg-tinh/sentence-transformation-bank.js"),context);
  Object.assign(window.HSGTopicPracticeBank,extraBank);
+ vm.runInNewContext(read("content/hsg-tinh/word-formation-bank.js"),context);
+ vm.runInNewContext(read("features/word-formation.js"),context);
  vm.runInNewContext(read("features/hsg-topic-practice.js"),context);
  vm.runInNewContext(read("features/hsg-tinh.js"),context);
  return {window,root};
@@ -57,27 +59,30 @@ test("HSG library puts an unfinished exam ahead of untouched exams",async()=>{
 test("Practice catalogue renders grouped question types",async()=>{
  const {window,root}=boot();
  await window.TeacherHSG.open("teacher/hsg-tinh/practice");
- assert.match(root.innerHTML,/Grammar &amp; Vocabulary/);
- assert.match(root.innerHTML,/Reading &amp; Cloze/);
- assert.match(root.innerHTML,/Sentence Transformation/);
+ assert.match(root.innerHTML,/Vocabulary &amp; Idioms/);
+ assert.match(root.innerHTML,/Vocabulary MCQs/);
+ assert.match(root.innerHTML,/Trio Practice/);
+ assert.match(root.innerHTML,/Word Formation/);
+ assert.equal((root.innerHTML.match(/class="hsg-p-card"/g)||[]).length,3);
+ assert.doesNotMatch(root.innerHTML,/Sentence Transformation|Reading &amp; Cloze/);
 });
-test("Empty topic opens three set cards and a 10-slot placeholder",async()=>{
+test("Word Formation opens its dedicated bank; unanswered items hide solutions",async()=>{
  const {window,root}=boot();
  await window.TeacherHSG.open("teacher/hsg-tinh/practice/word-formation");
- assert.match(root.innerHTML,/Set 01/);
- assert.match(root.innerHTML,/Set 03/);
+ assert.match(root.innerHTML,/Set 01/i);
  await window.TeacherHSG.open("teacher/hsg-tinh/practice/word-formation/set-01");
- assert.match(root.innerHTML,/Chưa có câu hỏi/);
- assert.equal((root.innerHTML.match(/class="hsg-p-dot" disabled/g)||[]).length,10);
+ assert.match(root.innerHTML,/DISTANT/);
+ assert.doesNotMatch(root.innerHTML,/equidistant|Word Family|Affix Explorer/);
+ assert.match(root.innerHTML,/Hint \(0\/2\)/);
 });
 test("Provided questions render but answer explanations are hidden during practice",async()=>{
  const {window,root}=boot({
-  "lexico-grammar":[{id:"set-01",questions:[{
+  "mcq-vocabulary":[{id:"set-01",questions:[{
    stem:"Choose the correct form.",options:["a","b","c","d"],
    answer:"B",explanation:"SECRET_TEST_EXPLANATION"
   }]}]
  });
- await window.TeacherHSG.open("teacher/hsg-tinh/practice/lexico-grammar/set-01");
+ await window.TeacherHSG.open("teacher/hsg-tinh/practice/mcq-vocabulary/set-01");
  assert.match(root.innerHTML,/Choose the correct form/);
  assert.match(root.innerHTML,/data-hsgp-choice="B"/);
  assert.doesNotMatch(root.innerHTML,/SECRET_TEST_EXPLANATION/);
@@ -97,30 +102,16 @@ test("Sentence Transformation imports 131 original Google Docs questions in 13 s
  assert.match(all[0].stem,/Richard only took over the family business/);
  assert.match(all[0].answer,/Had it not been for his father/);
 });
-test("Sentence Transformation presents focused sets and progressive explanation",async()=>{
+test("Archived Sentence Transformation bank stays intact but is not reachable from the current catalogue",async()=>{
  const {window,root}=boot();
- await window.TeacherHSG.open("teacher/hsg-tinh/practice/sentence-transformation");
- assert.match(root.innerHTML,/hsg-st-set-list/);
- assert.equal((root.innerHTML.match(/class="hsg-st-set-item"/g)||[]).length,13);
- let reveal=null;
- root.querySelector=selector=>selector==="[data-hsgp-reveal]"?{
-  addEventListener(name,listener){if(name==="click")reveal=listener;}
- }:null;
+ await window.TeacherHSG.open("teacher/hsg-tinh/practice");
+ const catalogue=root.innerHTML;
  await window.TeacherHSG.open("teacher/hsg-tinh/practice/sentence-transformation/set-01");
- assert.match(root.innerHTML,/Richard only took over the family business/);
- assert.match(root.innerHTML,/Xem đáp án & giải thích/);
- assert.doesNotMatch(root.innerHTML,/Had it not been for his father/);
- assert.doesNotMatch(root.innerHTML,/General Grammar Pattern/);
- assert.equal(typeof reveal,"function");
- reveal();
- assert.match(root.innerHTML,/Had it not been for his father/);
- assert.match(root.innerHTML,/General Grammar Pattern/);
- assert.match(root.innerHTML,/Grammatical Breakdown/);
- assert.match(root.innerHTML,/Common Pitfalls/);
- reveal();
+ assert.equal(window.location.hash,"teacher/hsg-tinh/practice");
+ assert.equal(root.innerHTML,catalogue);
+ assert.equal(window.HSGTopicPracticeBank["sentence-transformation"].length,13);
  assert.doesNotMatch(root.innerHTML,/Had it not been for his father/);
 });
-
 test("Teacher route allows practice topic and nested set URLs",()=>{
  const html=read("index.html");
  assert.match(html,/hsg-topic-practice\.js/);

@@ -26,3 +26,4 @@ jobs:
           python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/exercise-standard-http.log 2>&1 &
           sleep 2
           node tests/exercise-standard-browser.cjs
+          node tests/grade6-unit1-browser.cjs

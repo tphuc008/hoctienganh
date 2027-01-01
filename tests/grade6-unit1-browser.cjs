@@ -86,6 +86,7 @@ const assert=require("node:assert/strict");
    await open("grade-6/unit-2/original",".g6-u2-root .g6-group");
    await page.locator('[data-g6-u2-group="vocabulary"]').click();
    assert.equal(await page.locator("#g6-q-vocabulary-1 [data-unit-mcq-explanation]").count(),1);
+   assert.equal(await page.locator("#g6SharedUnitStyles").count(),1,"One stylesheet for all three units");
    console.log("GRADE6 Unit 2 / 3: knowledge, A–D examples, Reading evidence and independent drafts");
    assert.deepEqual(errors,[],"JavaScript runtime errors");
    assert.deepEqual(missing,[],"Missing static assets");

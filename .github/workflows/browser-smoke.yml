@@ -1,7 +1,7 @@
 name: Chromium learner journeys
 on:
   push:
-    branches: [main, feat/interface-performance-20261020]
+    branches: [main, exercise-standard-preview, feat/interface-performance-20261020]
   pull_request:
     branches: [main]
 jobs:
@@ -27,13 +27,23 @@ jobs:
         run: node tests/access-gate-browser.cjs
       - name: Exercise learner journeys without production credentials
         run: |
-          node tests/unit8-preview-browser.cjs
-          node tests/grade6-unit1-browser.cjs
-          node tests/browser-smoke.cjs
-          node tests/manifest-browser.cjs
-          node tests/lesson-quiz-print-browser.cjs
-          node tests/universal-print-browser.cjs
-          node tests/flow-browser.cjs
-          node tests/history-browser.cjs
-          node tests/interface-performance-browser.cjs
-          node tests/grammar-topic21-browser.cjs
+          failed=()
+          for script in \
+            tests/unit8-preview-browser.cjs \
+            tests/grade6-unit1-browser.cjs \
+            tests/browser-smoke.cjs \
+            tests/manifest-browser.cjs \
+            tests/lesson-quiz-print-browser.cjs \
+            tests/universal-print-browser.cjs \
+            tests/flow-browser.cjs \
+            tests/history-browser.cjs \
+            tests/interface-performance-browser.cjs \
+            tests/grammar-topic21-browser.cjs; do
+            echo "::group::$script"
+            if ! node "$script"; then failed+=("$script"); fi
+            echo "::endgroup::"
+          done
+          if [ "${#failed[@]}" -gt 0 ]; then
+            printf 'Failed browser journeys: %s\n' "${failed[@]}"
+            exit 1
+          fi

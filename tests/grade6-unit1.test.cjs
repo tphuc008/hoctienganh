@@ -98,6 +98,8 @@ test("Unit 1 interface initializes and renders exactly three tabs, no print tab"
   };
   w.LearningCore={fingerprint:()=> "v1",userId:()=> "test-user",readDraft:()=>null,writeDraft:()=>true};
   w.scrollTo=()=>{};w.scrollY=0;
+  vm.runInNewContext(read("features/unit-workspace-v3.js"),{window:w,document:doc});
+  vm.runInNewContext(read("features/grade6-unit-engine.js"),{window:w,document:doc});
   vm.runInNewContext(read("features/grade6-unit1.js"),{window:w,document:doc});
   assert.equal(typeof w.renderGrade6Unit1,"function");
   w.renderGrade6Unit1("knowledge");
@@ -147,6 +149,8 @@ test("Grade 6 Unit 1 MCQs show answer, short explanation, translation and four e
   w.scrollTo=()=>{};w.scrollY=0;
   const context={window:w,document:doc};
   vm.runInNewContext(read("features/explanation-v1.js"),context);
+  vm.runInNewContext(read("features/unit-workspace-v3.js"),context);
+  vm.runInNewContext(read("features/grade6-unit-engine.js"),context);
   vm.runInNewContext(read("features/grade6-unit1.js"),context);
   w.renderGrade6Unit1("practice");
   const root={querySelector(){return null;},querySelectorAll(){return [];}};
@@ -175,6 +179,8 @@ test("Grade 6 Unit 1 Reading feedback locates the paragraph and exact source sen
     getElementById(id){return id==="pageMount"?mount:null;}};
   w.LearningCore={fingerprint:()=> "v3",userId:()=> "reader",readDraft:()=>saved,writeDraft:(k,id,data)=>{saved=data;return true;}};
   w.scrollTo=()=>{};w.scrollY=0;
+  vm.runInNewContext(read("features/unit-workspace-v3.js"),{window:w,document:doc});
+  vm.runInNewContext(read("features/grade6-unit-engine.js"),{window:w,document:doc});
   vm.runInNewContext(read("features/grade6-unit1.js"),{window:w,document:doc});
   w.renderGrade6Unit1("original");
   handlers.click({target:{closest:s=>s==="[data-g6-group]"?{dataset:{g6Group:"reading-comprehension"}}:null}});

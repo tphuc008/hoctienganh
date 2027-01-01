@@ -43,7 +43,7 @@ test("Evidence anchors map to exact character ranges in the passage",()=>{
  }
  assert.match(d.questions[0].quote,/no human population until/);
  assert.match(engine,/pane\.scrollTop=before/,"question navigation preserves reading scroll");
- assert.match(engine,/pane\.scrollTo\(\{top:Math\.max\(0,top\),behavior:"smooth"\}\)/);
+ assert.match(engine,/pane\.scrollTo\(\{top:Math\.max\(0,top\),behavior:MotionCore\.scrollBehavior\(\)\}\)/);
  assert.match(engine,/mis-evidence/,"exact quoted characters are highlighted");
 });
 

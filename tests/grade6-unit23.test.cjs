@@ -66,6 +66,8 @@ for(const unit of [2,3]){
    writeDraft:(subject,key,value)=>{assert.equal(key,"grade6-unit-"+unit);stored=value;return true}
   };
   w.scrollTo=()=>{};w.scrollY=0;
+  vm.runInNewContext(read("features/unit-workspace-v3.js"),{window:w,document:doc});
+  vm.runInNewContext(read("features/grade6-unit-engine.js"),{window:w,document:doc});
   vm.runInNewContext(read("features/grade6-unit"+unit+".js"),{window:w,document:doc});
   const render=w["renderGrade6Unit"+unit];
   assert.equal(typeof render,"function");
@@ -113,4 +115,53 @@ test("Grade 6 Unit 1 remains untouched and the two new units have their own rout
    assert.match(m,new RegExp('renderGrade6Unit'+u));
    assert.ok(m.includes('subtitle:"'+(u===2?"My Home":"My Friends")+'",live:true'));
  }
+});
+
+test("Shared engine keeps unit and learner drafts separate; incomplete restored gaps cannot be checked",()=>{
+ const drafts=new Map();
+ let user="learner-a";
+ const baseData={};
+ for(const unit of [1,2,3]){
+  const [a,b]=data(unit);
+  baseData["G6_U"+unit+"_PART_A"]=a; baseData["G6_U"+unit+"_PART_B"]=b;
+ }
+ function boot(){
+  const listeners={}; const mount={style:{},innerHTML:""};
+  const w={...baseData,scrollTo(){},scrollY:0,
+   LearningCore:{fingerprint:()=>"v1",userId:()=>user,
+    readDraft:(kind,id)=>drafts.get(user+"/"+kind+"/"+id)||null,
+    writeDraft:(kind,id,value)=>{drafts.set(user+"/"+kind+"/"+id,JSON.parse(JSON.stringify(value)));return true;}}};
+  const doc={head:{appendChild(){}},addEventListener(kind,cb){(listeners[kind]??=[]).push(cb);},
+   createElement(){return {textContent:""};},getElementById(id){return id==="pageMount"?mount:null;},querySelector(){return null;}};
+  const cx={window:w,document:doc};
+  for(const name of ["unit-workspace-v3","grade6-unit-engine","grade6-unit1","grade6-unit2","grade6-unit3"])vm.runInNewContext(read("features/"+name+".js"),cx);
+  const fire=(kind,target)=>listeners[kind].forEach(cb=>cb({target}));
+  const click=(unit,field,value)=>fire("click",{closest:s=>s==="[data-g6-u"+unit+"-"+field+"]"?{dataset:{["g6U"+unit+field[0].toUpperCase()+field.slice(1)]:value}}:null});
+  const input=(unit,id,value,index)=>fire("change",{
+   value,dataset:{["g6U"+unit+"Answer"]:id,["g6U"+unit+"Index"]:String(index)},
+   closest:s=>s===".g6-u"+unit+"-root"?{}:null,
+   matches:s=>s==="[data-g6-u"+unit+"-answer]",
+   hasAttribute:s=>index!==undefined&&s==="data-g6-u"+unit+"-index"
+  });
+  return {w,mount,click,input};
+ }
+ let b=boot();b.w.renderGrade6Unit2("original");
+ b.click(2,"group","tense");
+ b.input(2,"tense-2","comes",0);
+ b=boot();b.w.renderGrade6Unit2("original");
+ const item=()=>b.mount.innerHTML.split('id="g6-q-tense-2"')[1].split("</article>")[0];
+ assert.match(item(),/data-g6-u2-check="tense-2" disabled/);
+ b.click(2,"check","tense-2");
+ assert.equal(drafts.get("learner-a/grade6/grade6-unit-2").checked["tense-2"],undefined);
+ b.input(2,"tense-2","is staying",1);
+ b.click(2,"check","tense-2");
+ assert.match(item(),/✓ Chính xác/);
+ b.w.renderGrade6Unit3("original");
+ assert.doesNotMatch(b.mount.innerHTML,/g6-u2-root|is staying/);
+ user="learner-b";b.w.renderGrade6Unit2("original");
+ b.click(2,"group","tense");
+ assert.doesNotMatch(item(),/✓ Chính xác/);
+ user="learner-a";b.w.renderGrade6Unit2("original");
+ assert.match(item(),/✓ Chính xác/);
+ assert.equal(drafts.get("learner-a/grade6/grade6-unit-2").answers["tense-2"],"comes | is staying");
 });
