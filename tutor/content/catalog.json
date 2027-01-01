@@ -2,7 +2,7 @@
   {
     "id": "social-media",
     "skill": "listening",
-    "title": "Talking about social media",
+    "title": "Talking about TV shows",
     "level": "A2–B1",
     "file": "listening/social-media.json",
     "total": 20,
@@ -12,8 +12,7 @@
       "key": "eph:standalone:social-media:c1KFqXL0I0Q:v1",
       "encoding": "letter-tf"
     },
-    "legacyPath": "listening/social-media/",
-    "videoId": "c1KFqXL0I0Q"
+    "legacyPath": "listening/social-media/"
   },
   {
     "id": "reflexive-pronouns-sample",
