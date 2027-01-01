@@ -23,9 +23,9 @@ const assert=require("node:assert/strict");
   },uid);
   const base="http://127.0.0.1:4173/";
   await page.goto(base+"#teacher/grammar",{waitUntil:"domcontentloaded"});
-  await page.locator(".g21-card").waitFor({timeout:20000});
-  assert.match(await page.locator(".g21-card").innerText(),/CHUYÊN ĐỀ 21/);
-  await page.locator('[data-g21="open"]').click();
+  await page.locator('.g-lib-card:has([data-open-topic="21"])').waitFor({timeout:20000});
+  assert.match(await page.locator('.g-lib-card:has([data-open-topic="21"])').innerText(),/CHUYÊN ĐỀ 21/i);
+  await page.locator('[data-open-topic="21"]').click();
   await page.locator(".g21-main").waitFor({timeout:20000});
   assert.match(await page.locator(".g21-main").innerText(),/Cơ chế đảo trợ động từ/);
   const desktopLayout=await page.evaluate(()=>{

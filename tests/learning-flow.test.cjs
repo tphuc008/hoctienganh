@@ -66,7 +66,7 @@ test("Progress guards and status UI are safe and unambiguous",()=>{
   assert.equal(head.length,1,"Inject shared styling once");
 });
 test("All lesson engines call shared learner lifecycle",()=>{
-  for(const file of ["index.html","school-ui.js","features/listening-engine.js","grade12-reading.js","grade12-robots-reading.js","grade10-midterm.js"]){
+  for(const file of ["app/quiz-controller.js","school-ui.js","features/listening-engine.js","grade12-reading.js","grade12-robots-reading.js","grade10-midterm.js"]){
     const text=fs.readFileSync(path.join(root,file),"utf8");
     assert.match(text,/LearningFlow\.(?:track|paint|markup)/,"Missing lifecycle in "+file);
   }

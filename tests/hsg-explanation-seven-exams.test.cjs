@@ -78,7 +78,7 @@ for(const [id,count,total,solutionsCount] of idList.filter(x=>x[3]!==null)){
  const panel=win.__audit.hsgExplanationControl(group,answer.number,q);
  assert.ok(panel.includes("data-explanation-v1")&&panel.includes("ev1-step"),"Native renderer absent "+id);
 }
-const index=get("index.html");
+const index=require("./helpers/main-source.cjs").mainSource();
 assert.ok(index.includes("features/explanation-v1.js"));
 assert.ok(index.includes("features/hsg-exam-solutions-v1.js?v=20261023-explanation-v3"));
 assert.match(index,/features\/hsg-tinh\.js\?v=[^"]+/);

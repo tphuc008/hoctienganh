@@ -113,7 +113,7 @@ test("Archived Sentence Transformation bank stays intact but is not reachable fr
  assert.doesNotMatch(root.innerHTML,/Had it not been for his father/);
 });
 test("Teacher route allows practice topic and nested set URLs",()=>{
- const html=read("index.html");
+ const html=require("./helpers/main-source.cjs").mainSource();
  assert.match(html,/hsg-topic-practice\.js/);
  assert.match(html,/practice-bank\.js/);
  assert.match(html,/sentence-transformation-bank\.js/);

@@ -31,12 +31,9 @@ function loadExplanationOutput(){
 
   // Execute the real site's explanation formatter, not a copied reimplementation.
   // Deliberately stop before quiz initialization and authentication.
-  const html=read("index.html");
-  const start=html.indexOf("function explanationGloss(");
-  const end=html.indexOf('let activeMode="grade";',start);
-  assert.ok(start>=0&&end>start,"Vocabulary explanation formatter must be present");
+  vm.runInContext(read("app/bank-explanations.js"),context,{filename:"app/bank-explanations.js"});
   context.BANKS=banks;
-  vm.runInContext(html.slice(start,end),context,{filename:"index.html vocabulary formatter"});
+  vm.runInContext("Object.values(BANKS).forEach(prepareManifestBank)",context);
   return {banks,before};
 }
 

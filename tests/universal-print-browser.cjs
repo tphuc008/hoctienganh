@@ -114,7 +114,7 @@ function pdfText(buf){
 
 
   await page.goto(base+"tutoring",{waitUntil:"domcontentloaded"});
-  await page.locator(".units").first().waitFor({state:"visible",timeout:12000});
+  await page.locator(".td-grade-grid").first().waitFor({state:"visible",timeout:12000});
   await go("grade-12/reading/marketing-and-the-information-age",".exercise-intro");
   const mis=await page.evaluate(()=>window.getUniversalMISPrintData?.());
   assert.equal(mis.groups[0].questions.length,14);
@@ -145,15 +145,19 @@ function pdfText(buf){
 
   await go("listening/news/former-openai-employee-ai-might-really-kill-us-all","#newsListeningQuestionPanel");
   assert.ok((await page.evaluate(()=>window.LISTENING_NEWS_PARTS))?.length>=2);
-  await go("grade-10/mid-term-test/test-3",".mt-question");
-  const exam=await page.evaluate(()=>window.getUniversalMidtermPrintData?.());
-  assert.ok(exam?.groups.flatMap(x=>x.questions).length>=30);
-  assert.ok(exam.groups.flatMap(x=>x.questions).every(x=>x.detailHtml));
+  // Current midterm workspace has its own full-paper Print action.
   for(const examId of [3,4,5,6]){
-    await go("grade-10/mid-term-test/test-"+examId,".mt-question");
-    const testData=await page.evaluate(()=>window.UniversalPrint.source().get());
-    assert.ok(testData?.groups?.flatMap(g=>g.questions).length>=30,
-      "Midterm Test "+examId+" is not printable");
+    await page.goto(base+"grade-10/mid-term-test/test-"+examId,{waitUntil:"domcontentloaded"});
+    await page.locator(".g10x-response").waitFor({state:"visible",timeout:20000});
+    assert.ok(new URL(page.url()).hash.endsWith("source-test-"+examId));
+    await page.locator('[data-g10x-action="print"]').waitFor();
+    assert.ok((await page.locator(".g10x-print-only").textContent()).length>1000);
+    await page.evaluate(()=>{window.__printed=false;window.print=()=>{window.__printed=true}});
+    await page.locator('[data-g10x-action="print"]').click();
+    assert.ok(await page.evaluate(()=>window.__printed),"Native print action");
+    const text=pdfText(await page.pdf({format:"A4"}));
+    assert.match(text,new RegExp("TEST "+examId,"i"));
+    assert.ok(text.length>1000,"Full paper must be present in PDF");
   }
   console.log("PRINT COVERAGE: 4 complete Midterm Tests");
 

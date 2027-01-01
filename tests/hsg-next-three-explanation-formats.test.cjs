@@ -93,7 +93,7 @@ test("Other exams and unreleased essays keep existing renderer / review behavior
  assert.equal(F.render("tay-ninh","g",21,q,r,spec),null);
  assert.equal(F.render("phu-tho","g",21,{type:"essay",stem:q.stem},r,spec),null);
  assert.equal(F.render("phu-tho","g",21,q,null,spec),null);
- const page=read("index.html"),js=read("features/hsg-tinh.js");
+ const page=require("./helpers/main-source.cjs").mainSource(),js=read("features/hsg-tinh.js");
  assert.ok(page.indexOf("features/hsg-exam-solutions-v1.js")<page.indexOf("features/hsg-next-three-explanation-formats.js"));
  assert.ok(page.indexOf("features/hsg-next-three-explanation-formats.js")<page.indexOf("features/hsg-tinh.js"));
  assert.ok(js.includes("!state.answerReviewUnlocked"));

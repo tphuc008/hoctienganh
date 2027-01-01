@@ -18,7 +18,8 @@ test("Every loaded script exists and all JavaScript parses",()=>{
     new vm.Script(read(name),{filename:name});
   }
   const inline=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
-  assert.ok(inline.length>0,"Expected main inline application script");
+  assert.equal(inline.length,0,"Application code should not be inline");
+  assert.ok(paths.includes("app/bootstrap.js"),"Main bootstrap is linked");
   for(const match of inline)new vm.Script(match[1],{filename:"index.html inline"});
 });
 
@@ -93,7 +94,7 @@ test("Core module never exposes results to another account",()=>{
 });
 
 test("Legacy Grade 10 midterm routes and all new routes remain intact",()=>{
-  const html=read("index.html");
+  const html=require("./helpers/main-source.cjs").mainSource();
   const manifest=read("content/manifest.js");
   assert.match(manifest,/grade-10\/mid-term-test\/test-/);
   assert.match(manifest,/renderG10MidTermTest/);

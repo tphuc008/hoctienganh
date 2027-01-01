@@ -77,7 +77,7 @@ function pdfText(pdf){const z=spawnSync("pdftotext",["-","-"],{input:pdf,encodin
     await page.locator('#lp-question-1 [data-lp-original-check]').click();
     await page.locator("#lp-question-1 .lp-inline-result.is-correct").waitFor();
     const hero=await page.locator(".lp-preview-hero").evaluate(el=>getComputedStyle(el).backgroundImage);
-    assert.match(hero,/239, 246, 255|248, 251, 255/,"Blue background expected");
+    assert.match(hero,/238, 246, 255|239, 246, 255|248, 251, 255/,"Blue background expected");
     await open("/print","#lp-section-print");
     await page.locator('[data-lp-print-now]:not([disabled])').waitFor({timeout:14000});
     assert.equal(await page.locator('[data-lp-print-part]').count(),3);

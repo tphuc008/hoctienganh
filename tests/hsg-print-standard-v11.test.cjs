@@ -53,7 +53,7 @@ const screen=read("features/hsg-tinh.css");
 assert.equal((css.match(/@page\s*\{/g)||[]).length,1,"Only one canonical A4 page rule");
 assert.equal((css.match(/@media\s+print\s*\{/g)||[]).length,1,"Only one canonical print stylesheet block");
 assert.equal((screen.match(/@page\s*\{|@media\s+print\s*\{/g)||[]).length,0,"Legacy CSS contains no print overrides");
-const index=read("index.html");
+const index=require("./helpers/main-source.cjs").mainSource();
 assert.ok(index.indexOf("hsg-print-engine.js")>index.indexOf("hsg-part-system.js"));
 assert.ok(index.indexOf("hsg-print-engine.js")<index.indexOf("features/hsg-tinh.js"));
 const main=read("features/hsg-tinh.js");

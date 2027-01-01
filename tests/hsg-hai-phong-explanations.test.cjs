@@ -53,7 +53,7 @@ test("Error correction sample belongs to true Hai Phong line 1",()=>{
 });
 test("UI provides explicit reveal and never scores reference material",()=>{
  const js=read("features/hsg-tinh.js");
- const ix=read("index.html");
+ const ix=require("./helpers/main-source.cjs").mainSource();
  assert.match(js,/function attachHSGExplanationControls\(/);
  assert.match(js,/data-hsg-explain-toggle/);
  assert.match(js,/global\.ExplanationV1\.render\(spec/);

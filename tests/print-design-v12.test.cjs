@@ -33,7 +33,7 @@ test("shared passages retain paragraph and bullet blocks once",()=>{
 test("public exercise and protected Lesson Plans adopt shared renderer without changing access gates",()=>{
  const universal=read("features/universal-print.js");
  const lesson=read("features/lesson-plans.js");
- const index=read("index.html");
+ const index=require("./helpers/main-source.cjs").mainSource();
  assert.ok(universal.includes("global.PrintDesignSystem.css()"));
  assert.ok(universal.includes("design.passage(sharedContext)"));
  assert.ok(universal.includes('class="ep-answer-line"'));

@@ -46,7 +46,7 @@ test("OCR wraps and blank answer grids never make invented lines",()=>{
  assert.equal(M.numbered("1.\n____\n2.\n____\n3.\n____\n4.\n____"),null);
 });
 test("screen and print share Error Correction source parser",()=>{
- const js=read("features/hsg-tinh.js"),index=read("index.html");
+ const js=read("features/hsg-tinh.js"),index=require("./helpers/main-source.cjs").mainSource();
  assert.match(js,/function errorSourceModel\(/);
  assert.match(js,/global\.HSGErrorLines\.screen/);
  assert.match(js,/global\.HSGErrorLines\.print/);

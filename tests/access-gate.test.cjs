@@ -4,7 +4,8 @@ const fs=require("node:fs");
 const path=require("node:path");
 const vm=require("node:vm");
 
-const html=fs.readFileSync(path.join(__dirname,"..","index.html"),"utf8");
+const {read}=require("./helpers/main-source.cjs");
+const html=read("app/account-access.js");
 function section(start,end){
   const a=html.indexOf(start), b=html.indexOf(end,a);
   assert.ok(a>=0&&b>a,"Access gate source section exists");
@@ -12,7 +13,8 @@ function section(start,end){
 }
 const accessSource=[
   section("const ACCESS_FUNCTION_URL=","/* Teacher preview access"),
-  section("function renderAccessPrompt(","const STREAK_WEEKS=")
+  html.slice(html.indexOf("function renderAccessPrompt(")),
+  read("app/router.js").split("// One manifest registers")[0]
 ].join("\n");
 function storage(){
   const rows=new Map();

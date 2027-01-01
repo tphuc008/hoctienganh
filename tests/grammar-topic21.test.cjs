@@ -122,7 +122,7 @@ test("Final mastery requires passing threshold plus essential skills; answer pos
   assert.match(t.mount.innerHTML,/REVIEW · 2 SETS/);
 });
 test("Production teacher route validates role before loading the Topic 21 feature",()=>{
-  const html=fs.readFileSync(path.join(root,"index.html"),"utf8");
+  const html=require("./helpers/main-source.cjs").mainSource();
   const route=html.slice(html.indexOf('if(hash.startsWith("teacher/"))'),html.indexOf('if(hash==="school")'));
   assert.match(route,/teacher\/grammar\/topic-21/);
   assert.ok(route.indexOf("await hasTeacherPreviewAccess(learnerSession)")>=0);

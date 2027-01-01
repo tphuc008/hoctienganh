@@ -67,7 +67,7 @@ test("Multiple choice content is escaped before entering HTML",()=>{
  assert.match(html,/&lt;img/);
 });
 test("V1 covers all non-grammar learning modules without changing their unlock conditions",()=>{
- const html=read("index.html");
+ const html=require("./helpers/main-source.cjs").mainSource();
  assert.match(html,/features\/explanation-v1\.js\?v=/);
  assert.match(html,/activeMode!=="grammar"&&window\.ExplanationV1/);
  const school=read("school-ui.js"),mid=read("grade10-midterm.js");

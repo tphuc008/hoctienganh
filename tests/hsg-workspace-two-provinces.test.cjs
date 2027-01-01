@@ -12,7 +12,7 @@ const main=read("features/hsg-tinh.js");
 const browser={};
 vm.runInNewContext(read("features/hsg-workspace-v1.js"),{window:browser});
 vm.runInNewContext(read("features/hsg-exam-solutions-v1.js"),{window:browser});
-const index=read("index.html");
+const index=require("./helpers/main-source.cjs").mainSource();
 const defs=[["dh-vinh",11,91],["phu-tho",8,71]];
 for(const [id,count,total] of defs){
  const m=JSON.parse(read("content/hsg-tinh/"+id+".workspace.json"));

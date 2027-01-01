@@ -94,5 +94,5 @@ test("Original answers are scored on user action without exposing locked keys",(
  assert.match(js,/graded&&k/);
  assert.match(js,/Làm lại câu này/);
  assert.match(js,/semanticExplanation\(q,k\)/);
- assert.match(read("index.html"),/styles\/blue-unified\.css/);
+ assert.match(require("./helpers/main-source.cjs").mainSource(),/styles\/blue-unified\.css/);
 });

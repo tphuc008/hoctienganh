@@ -1,6 +1,6 @@
 /* Single catalogue for pages, lessons and published units.
  * New Vocabulary/Grammar content: add a bank JS file and ONE entry here.
- * Existing banks remain statically loaded until their legacy formatters are migrated.
+ * Legacy bank dependencies and patches are loaded on demand in stable order.
  */
 (function(global){
   "use strict";
@@ -10,24 +10,24 @@
     {id:11,title:"Lớp 11",live:false},{id:12,title:"Lớp 12",live:true}
   ];
   const vocabulary=[
-    {grade:9,id:1,title:"Unit 1",subtitle:"Local Community",bankGlobal:"G9_U1_BANK",source:"grade9-unit1.js"},
-    {grade:9,id:2,title:"Unit 2",subtitle:"City Life",bankGlobal:"G9_U2_BANK",source:"grade9-unit2.js"},
-    {grade:9,id:3,title:"Unit 3",subtitle:"Healthy Living for Teens",bankGlobal:"G9_U3_BANK",source:"grade9-unit3.js"},
-    {grade:9,id:4,title:"Unit 4",subtitle:"Remembering the Past",bankGlobal:"G9_U4_BANK",source:"grade9-unit4.js"},
-    {grade:9,id:5,title:"Unit 5",subtitle:"Our Experiences",bankGlobal:"G9_U5_BANK",source:"grade9-unit5.js"},
-    {grade:10,id:3,title:"Unit 3",subtitle:"Music",bankGlobal:"G10_U3_BANK",source:"grade10-unit3.js"},
-    {grade:12,id:1,title:"Unit 1",subtitle:"Life Stories We Admire",bankGlobal:"G12_U1_SEMANTIC_BANK",source:"grade12-unit1-semantic.js"},
-    {grade:12,id:2,title:"Unit 2",subtitle:"A Multicultural World",bankGlobal:"G12_U2_SEMANTIC_BANK",source:"grade12-unit2-semantic.js"},
-    {grade:12,id:3,title:"Unit 3",subtitle:"Green Living",bankGlobal:"G12_U3_SEMANTIC_BANK",source:"grade12-unit3-semantic.js"},
-    {grade:12,id:4,title:"Unit 4",subtitle:"Urbanization",bankGlobal:"G12_U4_SEMANTIC_BANK",source:"grade12-unit4-semantic.js"},
-    {grade:12,id:5,title:"Unit 5",subtitle:"The World of Work",bankGlobal:"G12_U5_SEMANTIC_BANK",source:"grade12-unit5-semantic.js"},
-    {grade:12,id:6,title:"Unit 6",subtitle:"Artificial Intelligence",bankGlobal:"G12_U6_SEMANTIC_BANK",source:"grade12-unit6-semantic.js"},
-    {grade:12,id:7,title:"Unit 7",subtitle:"The World of Mass Media",bankGlobal:"G12_U7_SEMANTIC_BANK",source:"grade12-unit7-semantic.js"},
+    {grade:9,id:1,title:"Unit 1",subtitle:"Local Community",bankGlobal:"G9_U1_BANK",source:"grade9-unit1.js?v=20261001-deep-v5",dependencies:["sentence-translations.js?v=20261001-translations-v1"]},
+    {grade:9,id:2,title:"Unit 2",subtitle:"City Life",bankGlobal:"G9_U2_BANK",source:"grade9-unit2.js?v=20261001-deep-v5",dependencies:["sentence-translations.js?v=20261001-translations-v1"]},
+    {grade:9,id:3,title:"Unit 3",subtitle:"Healthy Living for Teens",bankGlobal:"G9_U3_BANK",source:"grade9-unit3.js?v=20261001-deep-v5",dependencies:["sentence-translations.js?v=20261001-translations-v1"]},
+    {grade:9,id:4,title:"Unit 4",subtitle:"Remembering the Past",bankGlobal:"G9_U4_BANK",source:"grade9-unit4.js?v=20261001-deep-v5",dependencies:["sentence-translations.js?v=20261001-translations-v1"]},
+    {grade:9,id:5,title:"Unit 5",subtitle:"Our Experiences",bankGlobal:"G9_U5_BANK",source:"grade9-unit5.js?v=20261001-deep-v5",dependencies:["sentence-translations.js?v=20261001-translations-v1"]},
+    {grade:10,id:3,title:"Unit 3",subtitle:"Music",bankGlobal:"G10_U3_BANK",source:"grade10-unit3.js?v=20261001-deep-v5",dependencies:["sentence-translations.js?v=20261001-translations-v1"]},
+    {grade:12,id:1,title:"Unit 1",subtitle:"Life Stories We Admire",bankGlobal:"G12_U1_SEMANTIC_BANK",source:"grade12-unit1-semantic.js?v=20261006-semantic-all-v1",dependencies:["grade12-semantic-builder.js?v=20261006-semantic-all-v1","grade12-unit1-semantic-pilot.js?v=20261006-semantic-pilot-v1"]},
+    {grade:12,id:2,title:"Unit 2",subtitle:"A Multicultural World",bankGlobal:"G12_U2_SEMANTIC_BANK",source:"grade12-unit2-semantic.js?v=20261006-semantic-all-v1",dependencies:["grade12-semantic-builder.js?v=20261006-semantic-all-v1"]},
+    {grade:12,id:3,title:"Unit 3",subtitle:"Green Living",bankGlobal:"G12_U3_SEMANTIC_BANK",source:"grade12-unit3-semantic.js?v=20261006-semantic-all-v1",dependencies:["grade12-semantic-builder.js?v=20261006-semantic-all-v1"]},
+    {grade:12,id:4,title:"Unit 4",subtitle:"Urbanization",bankGlobal:"G12_U4_SEMANTIC_BANK",source:"grade12-unit4-semantic.js?v=20261006-semantic-all-v1",dependencies:["grade12-semantic-builder.js?v=20261006-semantic-all-v1"]},
+    {grade:12,id:5,title:"Unit 5",subtitle:"The World of Work",bankGlobal:"G12_U5_SEMANTIC_BANK",source:"grade12-unit5-semantic.js?v=20261006-semantic-all-v1",dependencies:["grade12-semantic-builder.js?v=20261006-semantic-all-v1"]},
+    {grade:12,id:6,title:"Unit 6",subtitle:"Artificial Intelligence",bankGlobal:"G12_U6_SEMANTIC_BANK",source:"grade12-unit6-semantic.js?v=20261007-latest-note-v1",dependencies:["grade12-semantic-builder.js?v=20261006-semantic-all-v1"]},
+    {grade:12,id:7,title:"Unit 7",subtitle:"The World of Mass Media",bankGlobal:"G12_U7_SEMANTIC_BANK",source:"grade12-unit7-semantic.js?v=20261006-semantic-all-v1",dependencies:["grade12-semantic-builder.js?v=20261006-semantic-all-v1"],patches:["grade12-unit7-latest.js?v=20261015-comments-v1"]},
     {grade:12,id:88,title:"Unit 8",subtitle:"Wildlife Conservation · 2 Set · 40 câu",displayUnitNumber:8,bankGlobal:"G12_U8_TEST_BANK",source:"grade12-unit8-test.js"},
-    {grade:12,id:8,title:"Ôn lại cơ bản",subtitle:"100% nằm trong vocab đã học",bankGlobal:"G12_BASIC_REVIEW_BANK",source:"grade12-basic-review.js",review:true}
+    {grade:12,id:8,title:"Ôn lại cơ bản",subtitle:"100% nằm trong vocab đã học",bankGlobal:"G12_BASIC_REVIEW_BANK",source:"grade12-basic-review.js?v=20261006-basic-review-v1",review:true}
   ];
   const grammar=[
-    {slug:"prefix-suffix",title:"Prefix & Suffix",subtitle:"Word building and contextual choice",source:"grammar-prefix-suffix-bank.js",bankGlobal:"GRAMMAR_BANKS"}
+    {slug:"prefix-suffix",title:"Prefix & Suffix",subtitle:"Word building and contextual choice",source:"grammar-prefix-suffix-bank.js?v=20261005-prefix-suffix-v1",bankGlobal:"GRAMMAR_BANKS"}
   ];
   const units=[
     {grade:6,id:1,title:"Unit 1",subtitle:"My New School",live:true,route:"grade-6/unit-1",type:"lesson-practice"},
@@ -214,7 +214,13 @@
       if(!bank)throw new Error("Grammar bank chưa được xuất bản: "+descriptor.slug);
       return bank;
     }
+    // Dependencies are explicit for legacy banks, never inferred for future units.
+    if(descriptor.review){
+      for(let unit=1;unit<=7;unit++)await ensureBank({kind:"vocabulary-unit",grade:12,unit});
+    }
+    for(const dependency of descriptor.dependencies||[])await loadScript(dependency);
     if(!global[descriptor.bankGlobal])await loadScript(descriptor.source);
+    for(const patch of descriptor.patches||[])await loadScript(patch);
     const bank=global[descriptor.bankGlobal];
     if(!bank||!Array.isArray(bank.questions)||!Array.isArray(bank.explanations)||!bank.levelConfig)
       throw new Error("Dữ liệu Vocabulary không hợp lệ: "+descriptor.grade+"-"+descriptor.id);

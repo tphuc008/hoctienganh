@@ -31,6 +31,8 @@ const assert=require("node:assert/strict");
   console.log("ROUTE OK "+route);
  }
  const lazy=[
+  "grade9-unit1.js","grade9-unit2.js","grade9-unit3.js","grade9-unit4.js","grade9-unit5.js","grade10-unit3.js",
+  "grade12-unit1-semantic.js","grade12-unit7-semantic.js","grade12-basic-review.js","grammar-prefix-suffix-bank.js",
   "grade10-midterm-data.js","grade10-midterm-explanations.js","grade10-midterm-precision.js",
   "grade10-midterm-reading-details.js","grade10-midterm-quality.js","grade10-midterm.js",
   "school-grade10-midterm1.js","school-grade10-explanations.js","school-ui.js",
@@ -79,11 +81,11 @@ const assert=require("node:assert/strict");
   for(const x of ["school-grade10-midterm1.js","school-grade10-explanations.js","school-ui.js"]){
    assert.equal((await inspect()).scripts.filter(z=>z===x).length,1,"School dependency "+x);
   }
-  await open("grade-10/mid-term-test/test-3",".mt-question");
+  await open("grade-10/mid-term-test/test-3",".g10x-response");
   for(const x of lazy.filter(x=>x.startsWith("grade10-midterm"))){
    assert.equal((await inspect()).scripts.filter(z=>z===x).length,1,"Exam dependency "+x);
   }
-  await open("grade-10/mid-term-test/test-6",".mt-question");
+  await open("grade-10/mid-term-test/test-6",".g10x-response");
   assert.equal((await inspect()).scripts.filter(z=>z==="grade10-midterm.js").length,1,"Repeated route reloaded exam engine");
   console.log("LAZY ROUTES AND DEPENDENCY ORDER: PASS");
   await page.emulateMedia({reducedMotion:"reduce"});
@@ -92,12 +94,12 @@ const assert=require("node:assert/strict");
   await page.emulateMedia({reducedMotion:"no-preference"});
   console.log("SHARED ACCESSIBILITY CSS: PASS");
   await page.setViewportSize({width:390,height:844});
-  await open("grade-12",".exercise-grid");
+  await open("grade-12",".cl-library");
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+4),
     "Mobile course catalogue should not create horizontal page scrolling");
-  assert.equal(await page.locator(".exercise-grid").first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(" ").filter(Boolean).length),1,
+  assert.equal(await page.locator(".cl-grid").first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(" ").filter(Boolean).length),1,
     "Mobile course catalogue must use one column");
-  await open("grade-12/unit-1",".exercise-grid");
+  await open("grade-12/unit-1",".uw-grid");
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+4),
     "Mobile exercise overview should fit the viewport");
   await page.setViewportSize({width:1280,height:820});

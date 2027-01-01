@@ -95,7 +95,7 @@ for(const n of [1,2,3,4,6,7,8]){
   });
 }
 test("Foundation routes are teacher protected and the library exposes both entries",()=>{
-  const html=read("index.html"),lib=read("features/grammar-library.js");
+  const html=require("./helpers/main-source.cjs").mainSource(),lib=read("features/grammar-library.js");
   assert.ok(html.includes("topic-(?:1|2|3|4|5|6|7|8|9|10|11|19|21|22)"));
   assert.ok(html.includes("content/grammar-topic1.js"));
   assert.ok(html.includes("content/grammar-topic2.js"));

@@ -33,7 +33,7 @@ const assert=require("node:assert/strict");
  }
  try{
   await page.goto(base,{waitUntil:"domcontentloaded"});
-  await page.locator("#pageMount .hero").waitFor({timeout:10000});
+  await page.locator("#portalWorkspace").waitFor({timeout:10000});
   await open("grade-12/unit-1/vocabulary-practice-1",".exercise-intro");
   await page.locator(".exercise-intro button.primary").click();
   await page.locator("#quizFlowStatus[data-learning-phase='in_progress']").waitFor();
@@ -73,15 +73,16 @@ const assert=require("node:assert/strict");
   assert.equal((await status("school","school/grade-10/midterm-1/set-1")).startedAt,sh.startedAt);
   console.log("SCHOOL lifecycle / refresh: PASS");
 
-  await open("grade-10/mid-term-test/test-3",".mt-question");
-  await page.locator(".mt-option").first().click();
-  await page.locator(".learning-flow-badge[data-learning-phase='in_progress']").waitFor();
-  let ex=await status("exam","grade-10/mid-term-test/test-3");
-  assert.equal(ex.phase,"in_progress");
-  assert.ok(ex.total>20);
+  await open("grade-10/mid-term-test/test-3",".g10x-response");
+  await page.locator("[data-g10x-choice]").first().click();
+  const midtermDraft=()=>page.evaluate(()=>window.LearningCore.readDraft("exam","grade-10/mid-term-test/test-3"));
+  const ex=await midtermDraft();
+  assert.ok(ex.startedAt&&Object.keys(ex.answers).length===1);
   await page.reload({waitUntil:"domcontentloaded"});
-  await page.locator(".mt-question").waitFor();
-  assert.equal((await status("exam","grade-10/mid-term-test/test-3")).startedAt,ex.startedAt);
+  await page.locator(".g10x-response").waitFor();
+  assert.equal((await midtermDraft()).startedAt,ex.startedAt);
+  assert.deepEqual((await midtermDraft()).answers,ex.answers);
+  assert.equal(await page.locator("[data-g10x-choice].is-selected").count(),1);
   console.log("MIDTERM lifecycle / refresh: PASS");
 
   for(const [route,slug,panel,submit] of [

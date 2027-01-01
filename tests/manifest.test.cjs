@@ -63,7 +63,7 @@ test("Manifest rejects duplicate routes and unsafe source paths",async()=>{
   const duplicate=source.replace('route:"school/grade-10/midterm-1",title:', 'route:"school/grade-10",title:');
   assert.notEqual(duplicate,source);
   assert.throws(()=>boot(duplicate),/duplicate\/invalid/);
-  const malicious=source.replace('source:"grade9-unit1.js"','source:"../escape.js"');
+  const malicious=source.replace('source:"grade9-unit1.js?v=20261001-deep-v5"','source:"../escape.js"');
   const {manifest}=boot(malicious);
   await assert.rejects(manifest.ensureBank({kind:"vocabulary-unit",grade:9,unit:1}),/unsafe script path/);
 });
@@ -93,4 +93,31 @@ test("Every existing manifest-declared source file exists",()=>{
     const relativePath=file.split(/[?#]/)[0]; // Cache-busting URL params are not part of the filesystem path.
     assert.ok(fs.existsSync(path.join(root,relativePath)),"Missing content source: "+file);
   }
+});
+
+test("Legacy banks load only when requested, patches are ordered, and review works on a cold deep link",async()=>{
+  const scripts=[],window={};
+  let ctx;
+  const document={head:{appendChild(tag){
+    scripts.push(tag.src);
+    try{vm.runInContext(fs.readFileSync(tag.src.split("?")[0],"utf8"),ctx);queueMicrotask(()=>tag.onload())}
+    catch(err){queueMicrotask(()=>tag.onerror(err))}
+  }},createElement(){return {}}};
+  ctx=vm.createContext({window,document,console});
+  vm.runInContext(source,ctx);
+  const m=window.ContentManifest;
+  assert.equal(scripts.length,0);assert.equal(Object.keys(m.loadedBanks()).length,0);
+  const unit7=await m.ensureBank({kind:"vocabulary-unit",grade:12,unit:7});
+  assert.equal(unit7.levelConfig[11].pool.length,10);
+  assert.equal(scripts.length,3);
+  assert.match(scripts[0],/semantic-builder/);assert.match(scripts[1],/unit7-semantic/);assert.match(scripts[2],/unit7-latest/);
+  const review=await m.ensureBank({kind:"vocabulary-unit",grade:12,unit:8});
+  assert.equal(review.questions.length,200);assert.equal(Object.keys(review.levelConfig).length,20);
+  assert.equal(scripts.filter(x=>x.includes("semantic-builder")).length,1);
+  assert.equal(scripts.filter(x=>x.includes("unit7-latest")).length,1);
+  assert.equal(scripts.some(x=>x.includes("grade9-")),false);
+  const g9=await m.ensureBank({kind:"vocabulary-unit",grade:9,unit:1});
+  assert.equal(g9.questions.length,60);
+  assert.ok(window.SENTENCE_TRANSLATIONS["9-1"]);
+  assert.equal(scripts.filter(x=>x.includes("sentence-translations")).length,1);
 });

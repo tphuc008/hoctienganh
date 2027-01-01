@@ -68,7 +68,7 @@ A type is not a layout. Select a template based on the learning activity, not an
 ## Legacy registry and migration order
 | Existing family | Canonical renderer | Existing contract |
 |---|---|---|
-| Vocabulary/unit and basic grammar | index.html generic quiz | q/o/a, levelConfig, mastery |
+| Vocabulary/unit and basic grammar | app/quiz-controller.js + core/main-quiz-state.js | q/o/a, levelConfig, mastery |
 | HSG Vocabulary MCQs | features/hsg-topic-practice.js | stem/options/answer/fullExplanation |
 | HSG Trio | features/trio-focus.js | TrioBank, context transfer |
 | HSG Word Formation | features/word-formation.js | WordFormationBank, word families |
@@ -85,6 +85,15 @@ The registry is not permission to convert all legacy data blindly. Use existing 
 - Unit configuration declares `unit`, `title`, `exampleMode` (translation or meaning), optional IPA overrides, and optional structured grammar comparison. Question banks retain their original `kind/q/o/a/answers` data format. New worksheets should use the same engine or the standardized Tutor format, not duplicate UI code.
 - The engine owns all tabs, search, answer capture, grading, explanations (including exact source evidence), independent practice sets, reset, and shared styles. Incomplete multi-slot answers cannot be checked after a reload. Ambiguous keys, transformations and essays remain ungraded.
 - Run `npm test` plus the Chromium Grade 6 journey before modifying any shared behavior. CI runs on the preview branch before promoting to main.
+
+## Main-site modular engine (Phase 8)
+- `index.html` owns the document shell and ordered script links only; no inline application code.
+- `app/quiz-context.js` owns the active bank, set selection, adaptive pools and learner-scoped vocabulary mastery progress.
+- `core/main-quiz-state.js` owns mastery attempt creation, validation/restoration, multiple-choice and input grading, guarded skip/navigation, serialized response state and score summary. It has no DOM, network or storage dependency.
+- `app/quiz-controller.js` connects that engine to the existing view, LearningCore drafts and LearningFlow tracking. Keep identity, source fingerprint, answer keys and submission contracts stable.
+- `app/bank-explanations.js` owns the legacy explanatory formatters. `app/catalogue.js`, `app/router.js`, `app/account-access.js`, `app/teacher-routes.js`, and `app/bootstrap.js` own their corresponding application responsibilities. Classic-script bindings remain for existing UI callbacks and print integration.
+- ContentManifest loads each bank and its explicitly declared prerequisites once, when accessed. Grade 12 review loads its seven source units first; Unit 7's latest set patch is preserved. Keep source banks unmodified, normalize a view copy. No new content needs a change to the app scripts.
+- This is incremental migration: the public Tutor JSON engine and the authenticated mastery core have different scoring and draft policies. Do not merge those policies or migrate specialist modules without compatibility tests.
 
 ## Authoring checklist
 1. Identify type + template + grading. Reuse existing type IDs.
