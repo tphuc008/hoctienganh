@@ -18,7 +18,8 @@ function validate(e){
  req(["submit","immediate"].includes(e.feedback),"feedback","choose submit or immediate");
  if(e.template==="listening-split"){
   const m=e.media;
-  req(m&&(m.kind==="youtube"&&/^[A-Za-z0-9_-]{11}$/.test(m.id)||m.kind==="audio"&&typeof m.src==="string"&&/^(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_.-]+\.(?:mp3|wav|ogg|m4a)$/i.test(m.src)),"media","valid video or relative audio required");
+  const podcast=!!m&&m.kind==="apple-podcasts"&&typeof m.src==="string"&&(()=>{try{const u=new URL(m.src);const episode=u.searchParams.get("i");return u.protocol==="https:"&&u.hostname==="embed.podcasts.apple.com"&&u.pathname.includes("/podcast/")&&episode!==null&&Number.isInteger(Number(episode))&&Number(episode)>0}catch(_){return false}})();
+  req(m&&(m.kind==="youtube"&&/^[A-Za-z0-9_-]{11}$/.test(m.id)||m.kind==="audio"&&typeof m.src==="string"&&/^(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_.-]+\.(?:mp3|wav|ogg|m4a)$/i.test(m.src)||podcast),"media","valid video, relative audio, or approved Apple Podcasts embed required");
  }
  if(e.template==="reading-split")req(strings(e.passage),"passage","paragraphs required");
  if(["speaking-practice","writing-practice"].includes(e.template))req(e.grading==="manual","grading","open skills require manual assessment");
