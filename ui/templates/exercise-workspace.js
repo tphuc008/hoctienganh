@@ -10,8 +10,9 @@ function mount(root,session,{home="./",sourceBase="./"}={}){
  const $=s=>root.querySelector(s);
  function resource(){
   if(e.template==="listening-split"){
-   const m=e.media;const video=m.kind==="youtube"?'<div class="ex-video"><iframe title="'+h(e.title)+'" src="https://www.youtube-nocookie.com/embed/'+h(m.id)+'?rel=0&amp;playsinline=1&amp;enablejsapi=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>':'<audio controls preload="metadata" src="'+h(sourceBase+m.src)+'"></audio>';
-   return '<section class="ex-resource">'+video+'<div class="ex-resource-meta"><strong>'+h(e.title)+'</strong>'+(m.kind==="youtube"?'<a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+h(m.id)+'">Open on YouTube ↗</a>':'')+'</div></section>';
+   const m=e.media;const video=m.kind==="youtube"?'<div class="ex-video"><iframe title="'+h(e.title)+'" src="https://www.youtube-nocookie.com/embed/'+h(m.id)+'?rel=0&amp;playsinline=1&amp;enablejsapi=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>':m.kind==="apple-podcasts"?'<div class="ex-audio-embed"><iframe title="'+h(e.title)+' audio player" src="'+h(m.src)+'" loading="lazy" allow="autoplay; encrypted-media; fullscreen"></iframe></div>':'<audio controls preload="metadata" src="'+h(sourceBase+m.src)+'"></audio>';
+   const link=m.kind==="youtube"?'<a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+h(m.id)+'">Open on YouTube ↗</a>':m.kind==="apple-podcasts"?'<a target="_blank" rel="noopener" href="'+h(m.src)+'">Open in Apple Podcasts ↗</a>':'';
+   return '<section class="ex-resource">'+video+'<div class="ex-resource-meta"><strong>'+h(e.title)+'</strong>'+link+'</div></section>';
   }
   if(e.template==="reading-split")return '<section class="ex-passage"><h2>'+h(e.title)+'</h2>'+e.passage.map(p=>'<p>'+h(p)+'</p>').join("")+'</section>';
   return "";
