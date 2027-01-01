@@ -4,7 +4,7 @@
   "title": "Talking about TV shows",
   "skill": "listening",
   "level": "A2–B1",
-  "template": "exam-workspace",
+  "template": "listening-split",
   "grading": "auto",
   "feedback": "submit",
   "source": "BBC Learning English · Real Easy English",
@@ -322,5 +322,9 @@
         }
       ]
     }
-  ]
+  ],
+  "media": {
+    "kind": "apple-podcasts",
+    "src": "https://embed.podcasts.apple.com/us/podcast/real-easy-english-talking-about-tv-shows/id1742967932?i=1000680254505"
+  }
 }
