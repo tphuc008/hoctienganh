@@ -1,268 +1,298 @@
 {
   "schemaVersion": 1,
   "id": "social-media",
-  "title": "Talking about social media",
+  "title": "Talking about TV shows",
   "skill": "listening",
   "level": "A2–B1",
-  "template": "listening-split",
-  "grading": "manual",
+  "template": "exam-workspace",
+  "grading": "auto",
   "feedback": "submit",
   "source": "BBC Learning English · Real Easy English",
-  "media": {
-    "kind": "youtube",
-    "id": "c1KFqXL0I0Q"
-  },
-  "sourceUrl": "https://www.bbc.co.uk/learningenglish/features/real-easy-english/240621",
-  "instructions": "Watch the conversation twice. Answer the questions as you listen.",
+  "sourceUrl": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/241213",
+  "instructions": "Open the BBC episode link above. Listen to the conversation and answer the questions below. You may listen twice.",
   "sections": [
     {
       "id": "s1",
       "title": "Multiple choice",
+      "instructions": "Choose the correct letter, A, B or C.",
       "questions": [
         {
           "id": "1",
           "type": "mcq-single",
-          "prompt": "Why does Georgie have mixed feelings about social media?",
+          "prompt": "When does Beth enjoy watching television?",
           "options": [
             {
               "id": "a",
-              "text": "It helps her learn new things, but it costs a lot."
+              "text": "When she really likes a programme."
             },
             {
               "id": "b",
-              "text": "She likes TikTok, but she thinks the videos are boring."
+              "text": "Only when she has watched live sport."
             },
             {
               "id": "c",
-              "text": "It is entertaining, but it is also hard to stop using."
+              "text": "Whenever she has nothing else to do."
             }
-          ]
+          ],
+          "answer": "a"
         },
         {
           "id": "2",
           "type": "mcq-single",
-          "prompt": "What does Neil say about TikTok videos?",
+          "prompt": "Why does Neil spend a lot of time deciding what to watch?",
           "options": [
             {
               "id": "a",
-              "text": "He avoids them because he thinks he is too old."
+              "text": "He cannot find any programmes about sport."
             },
             {
               "id": "b",
-              "text": "He watches them every evening."
+              "text": "There are many programmes to choose from."
             },
             {
               "id": "c",
-              "text": "He sends them to his friends."
+              "text": "He prefers reading about programmes first."
             }
-          ]
+          ],
+          "answer": "b"
         },
         {
           "id": "3",
           "type": "mcq-single",
-          "prompt": "What does Georgie think about age and TikTok?",
+          "prompt": "What does Neil say he likes watching on TV?",
           "options": [
             {
               "id": "a",
-              "text": "Only young people can understand TikTok."
+              "text": "Live sport."
             },
             {
               "id": "b",
-              "text": "You are never too old to enjoy TikTok videos."
+              "text": "Dating shows."
             },
             {
               "id": "c",
-              "text": "Older people should use social media less."
+              "text": "Baking competitions."
             }
-          ]
+          ],
+          "answer": "a"
         },
         {
           "id": "4",
           "type": "mcq-single",
-          "prompt": "What does Georgie say about how much social media she uses?",
+          "prompt": "What does “binge-watch” mean in the conversation?",
           "options": [
             {
               "id": "a",
-              "text": "She uses it much less than her friends."
+              "text": "Watch a programme again with subtitles."
             },
             {
               "id": "b",
-              "text": "She is certain that she uses it too much."
+              "text": "Watch several episodes one after another."
             },
             {
               "id": "c",
-              "text": "She uses it mainly for her job."
+              "text": "Watch only the final episode of a series."
             }
-          ]
+          ],
+          "answer": "b"
         },
         {
           "id": "5",
           "type": "mcq-single",
-          "prompt": "What is the main reason Georgie uses social media?",
+          "prompt": "How does Neil describe reality TV?",
           "options": [
             {
               "id": "a",
-              "text": "To stay in touch with her friends."
+              "text": "Programmes about real people rather than actors."
             },
             {
               "id": "b",
-              "text": "To learn about new places."
+              "text": "Programmes about crimes and legal cases."
             },
             {
               "id": "c",
-              "text": "To follow famous people."
+              "text": "Programmes that are shown live every day."
             }
-          ]
+          ],
+          "answer": "a"
         },
         {
           "id": "6",
           "type": "mcq-single",
-          "prompt": "Why does Neil use messaging apps and group chats?",
+          "prompt": "Which reality programme does Beth mention enjoying?",
           "options": [
             {
               "id": "a",
-              "text": "To arrange work meetings."
+              "text": "Big Brother."
             },
             {
               "id": "b",
-              "text": "To share photos with his parents."
+              "text": "The Great British Bake Off."
             },
             {
               "id": "c",
-              "text": "To catch up with friends who live far away."
+              "text": "Race Across the World."
             }
-          ]
+          ],
+          "answer": "b"
         },
         {
           "id": "7",
           "type": "mcq-single",
-          "prompt": "What does “catch up with” mean in this conversation?",
+          "prompt": "Which kind of reality programme is Beth not a big fan of?",
           "options": [
             {
               "id": "a",
-              "text": "To meet someone at a café."
+              "text": "Cooking competitions."
             },
             {
               "id": "b",
-              "text": "To find out what someone has been doing."
+              "text": "Dating shows."
             },
             {
               "id": "c",
-              "text": "To call someone when you need help."
+              "text": "Programmes about travel."
             }
-          ]
+          ],
+          "answer": "b"
         },
         {
           "id": "8",
           "type": "mcq-single",
-          "prompt": "How does Georgie feel about using her phone less?",
+          "prompt": "Why does Beth enjoy the baking programme?",
           "options": [
             {
               "id": "a",
-              "text": "She is confident that she will change her habits."
+              "text": "It is relaxing, and she finds the contestants’ successes and mistakes interesting."
             },
             {
               "id": "b",
-              "text": "She thinks it is not necessary for her."
+              "text": "It teaches her how to speak Swedish."
             },
             {
               "id": "c",
-              "text": "She would like to, but she does not think it will be easy."
+              "text": "It has short episodes with no competition."
             }
-          ]
+          ],
+          "answer": "a"
         },
         {
           "id": "9",
           "type": "mcq-single",
-          "prompt": "What does Neil think Georgie should do?",
+          "prompt": "What did Neil think he could do after watching Scandinavian programmes with subtitles?",
           "options": [
             {
               "id": "a",
-              "text": "Take a break and relax a bit."
+              "text": "Make cakes and biscuits."
             },
             {
               "id": "b",
-              "text": "Spend more time watching TikTok videos."
+              "text": "Speak Swedish."
             },
             {
               "id": "c",
-              "text": "Stop using all social media for a month."
+              "text": "Understand every kind of reality TV."
             }
-          ]
+          ],
+          "answer": "b"
         }
-      ],
-      "instructions": "Choose the correct letter, A, B or C."
+      ]
     },
     {
       "id": "s2",
       "title": "Note completion",
+      "instructions": "Complete the notes below. Write ONE WORD ONLY for each answer.",
       "questions": [
         {
           "id": "10",
           "type": "gap-fill",
-          "prompt": "She uses social media when she is ____.",
-          "wordLimit": 1
+          "prompt": "In the baking competition, people make cakes and _____.",
+          "wordLimit": 1,
+          "answer": [
+            "biscuits"
+          ]
         },
         {
           "id": "11",
           "type": "gap-fill",
-          "prompt": "She says it can be very ____.",
-          "wordLimit": 1
+          "prompt": "To binge-watch means to watch several episodes in a _____.",
+          "wordLimit": 1,
+          "answer": [
+            "row"
+          ]
         },
         {
           "id": "12",
           "type": "gap-fill",
-          "prompt": "However, she thinks it can be very ____, and you can {13} a lot of time watching TikTok videos.",
-          "wordLimit": 1
+          "prompt": "Neil says he enjoys watching live _____.",
+          "wordLimit": 1,
+          "answer": [
+            "sport"
+          ]
         },
         {
           "id": "13",
           "type": "gap-fill",
-          "prompt": "However, she thinks it can be very {12}, and you can ____ a lot of time watching TikTok videos.",
-          "wordLimit": 1
+          "prompt": "Beth thinks television can help people learn about what is happening in the _____.",
+          "wordLimit": 1,
+          "answer": [
+            "world"
+          ]
         },
         {
           "id": "14",
           "type": "gap-fill",
-          "prompt": "Her main reason is to stay in ____ with friends.",
-          "wordLimit": 1
+          "prompt": "Neil mentions programmes from Sweden and _____.",
+          "wordLimit": 1,
+          "answer": [
+            "Denmark"
+          ]
         },
         {
           "id": "15",
           "type": "gap-fill",
-          "prompt": "When she lived in ____, it was a good way to see what her friends in England were doing.",
-          "wordLimit": 1
+          "prompt": "Some of the dramas were crime, legal and _____ dramas.",
+          "wordLimit": 1,
+          "answer": [
+            "political"
+          ]
         },
         {
           "id": "16",
           "type": "gap-fill",
-          "prompt": "He mainly uses ____ apps and group chats.",
-          "wordLimit": 1
+          "prompt": "Neil watched many of the programmes with _____.",
+          "wordLimit": 1,
+          "answer": [
+            "subtitles"
+          ]
         },
         {
           "id": "17",
           "type": "gap-fill",
-          "prompt": "He uses them to catch up with friends who live far away and cannot see them in ____.",
-          "wordLimit": 1
+          "prompt": "After watching them, he thought he could speak _____.",
+          "wordLimit": 1,
+          "answer": [
+            "Swedish"
+          ]
         }
       ],
-      "instructions": "Complete the notes below. Write ONE WORD ONLY for each answer.",
       "notes": [
         {
-          "heading": "Georgie’s social media habits",
+          "heading": "TV programmes discussed by Beth and Neil",
           "rows": [
-            "She uses social media when she is {10}.",
-            "She says it can be very {11}.",
-            "However, she thinks it can be very {12}, and you can {13} a lot of time watching TikTok videos.",
-            "Her main reason is to stay in {14} with friends.",
-            "When she lived in {15}, it was a good way to see what her friends in England were doing."
+            "In the baking competition, people make cakes and {10}.",
+            "To binge-watch means to watch several episodes in a {11}.",
+            "Neil says he enjoys watching live {12}.",
+            "Beth thinks television can help people learn about what is happening in the {13}."
           ]
         },
         {
-          "heading": "Neil’s social media habits",
+          "heading": "Neil’s Scandinavian dramas",
           "rows": [
-            "He mainly uses {16} apps and group chats.",
-            "He uses them to catch up with friends who live far away and cannot see them in {17}."
+            "Neil mentions programmes from Sweden and {14}.",
+            "Some of the dramas were crime, legal and {15}.",
+            "He watched many of the programmes with {16}.",
+            "After watching them, he thought he could speak {17}."
           ]
         }
       ]
@@ -270,24 +300,27 @@
     {
       "id": "s3",
       "title": "True / False",
+      "instructions": "Decide whether the statements are True (T) or False (F) according to the conversation.",
       "questions": [
         {
           "id": "18",
           "type": "true-false",
-          "prompt": "Neil usually watches TikTok videos, even though he says he is too old."
+          "prompt": "Neil says he spends more time watching TV than choosing what to watch.",
+          "answer": "false"
         },
         {
           "id": "19",
           "type": "true-false",
-          "prompt": "Both Georgie and Neil use social media to keep in contact with friends."
+          "prompt": "Beth likes every kind of reality programme, including dating shows.",
+          "answer": "false"
         },
         {
           "id": "20",
           "type": "true-false",
-          "prompt": "Georgie is confident that she will use her phone less in the near future."
+          "prompt": "Neil was interested in Scandinavian dramas and talked about them often.",
+          "answer": "true"
         }
-      ],
-      "instructions": "Decide whether the statements are True (T) or False (F) according to the conversation."
+      ]
     }
   ]
 }
