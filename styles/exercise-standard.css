@@ -21,6 +21,8 @@
 .ex-video{aspect-ratio:16/9;background:#13243d}
 .ex-video iframe{display:block;width:100%;height:100%;border:0}
 .ex-resource audio{width:100%;padding:12px}
+.ex-audio-embed{background:#fff}
+.ex-audio-embed iframe{display:block;width:100%;height:175px;border:0}
 .ex-resource-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:12px 15px;font-size:13px}
 .ex-resource-meta a{font-size:11.5px;font-weight:700}
 .ex-tip{padding:13px 15px;color:#475569;background:var(--soft);border-color:#bfdbfe;font-size:12.5px;line-height:1.6}
