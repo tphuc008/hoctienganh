@@ -10,10 +10,11 @@ test("Exercise catalogue metadata, paths, types and JSON schemas are valid",()=>
  assert.equal(R.types["mcq-single"].input,"choice");
  assert.equal(R.layouts.length,6);
 });
-test("Social Media migration preserves 20 IDs, sections, source and manual status",()=>{
- const [e,d]=lesson("social-media");assert.equal(e.grading,"manual");assert.equal(e.media.id,"c1KFqXL0I0Q");
+test("TV shows replacement preserves 20 IDs, sections, source and auto grading",()=>{
+ const [e,d]=lesson("social-media");assert.equal(e.grading,"auto");assert.equal(e.media.kind,"apple-podcasts");assert.ok(e.media.src.startsWith("https://embed.podcasts.apple.com/"));
  assert.deepEqual(R.questions(e).map(q=>q.id),Array.from({length:20},(_,i)=>String(i+1)));
- assert.deepEqual(e.sections.map(s=>s.questions.length),[9,8,3]);assert.ok(R.questions(e).every(q=>q.answer===undefined));
+ assert.deepEqual(e.sections.map(s=>s.questions.length),[9,8,3]);assert.ok(R.questions(e).every(q=>q.answer!==undefined));
+ assert.equal(e.source,"BBC Learning English · Real Easy English");
  assert.equal(d.legacyDraft.key,"eph:standalone:social-media:c1KFqXL0I0Q:v1");
  const store=storage();store.setItem(d.legacyDraft.key,JSON.stringify({answers:{"1":"C","10":"bored","18":"F"},active:1}));
  const session=E.create(e,d,store);assert.equal(session.state.answers["1"],"c");assert.equal(session.state.answers["18"],"false");assert.equal(session.summary().answered,3);assert.equal(session.state.section,1);
