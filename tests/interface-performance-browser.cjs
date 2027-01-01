@@ -97,8 +97,13 @@ const assert=require("node:assert/strict");
   await open("grade-12",".cl-library");
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+4),
     "Mobile course catalogue should not create horizontal page scrolling");
-  assert.equal(await page.locator(".cl-grid").first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(" ").filter(Boolean).length),1,
-    "Mobile course catalogue must use one column");
+  const columns=()=>page.locator(".cl-grid").first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(" ").filter(Boolean).length);
+  assert.equal(await columns(),2,"Standard mobile catalogue should use two compact columns");
+  await page.setViewportSize({width:320,height:844});
+  assert.equal(await columns(),1,"Narrow mobile catalogue should switch to one column");
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+4),
+    "Narrow mobile catalogue should fit the viewport");
+  await page.setViewportSize({width:390,height:844});
   await open("grade-12/unit-1",".uw-grid");
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+4),
     "Mobile exercise overview should fit the viewport");

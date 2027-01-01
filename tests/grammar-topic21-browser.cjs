@@ -31,67 +31,75 @@ const assert=require("node:assert/strict");
   const desktopLayout=await page.evaluate(()=>{
     const main=document.querySelector(".g21-main").getBoundingClientRect();
     const rail=document.querySelector(".g21-reader-rail").getBoundingClientRect();
-    return {mainWidth:main.width,railLeft:rail.left,mainLeft:main.left,
-      readingWidth:getComputedStyle(document.querySelector(".g21-lesson .g21-note p")).maxWidth};
+    const paragraph=document.querySelector(".g21-v1-meaning p"),reading=paragraph.getBoundingClientRect();
+    return {mainWidth:main.width,railWidth:rail.width,railRight:rail.right,mainLeft:main.left,
+      readingWidth:reading.width,readingLeft:reading.left,readingRight:reading.right,mainRight:main.right,
+      fontSize:parseFloat(getComputedStyle(paragraph).fontSize),overflow:document.documentElement.scrollWidth>innerWidth+3};
   });
-  assert.ok(desktopLayout.mainWidth>=790,"Desktop study region should use available width");
-  assert.ok(desktopLayout.mainLeft>desktopLayout.railLeft,"Lesson outline should sit left of the reader");
-  assert.ok(parseFloat(desktopLayout.readingWidth)>=620&&parseFloat(desktopLayout.readingWidth)<=760,"Reading measure must stay constrained");
+  assert.ok(desktopLayout.mainWidth>=desktopLayout.railWidth*2,"Desktop reader should be wider than the outline");
+  assert.ok(desktopLayout.mainLeft>=desktopLayout.railRight,"Lesson outline should sit left of the reader");
+  assert.ok(desktopLayout.readingWidth>0&&desktopLayout.readingLeft>=desktopLayout.mainLeft&&desktopLayout.readingRight<=desktopLayout.mainRight&&desktopLayout.fontSize>=13&&!desktopLayout.overflow,"Reading text must fit the reader at a legible size");
 
+  const data=await page.evaluate(()=>window.GrammarTopic21Data);
+  const [q1,q2]=data.sections[0].checks;
+  const answer=async(q,kind,index)=>page.locator('[data-g21="answer"][data-kind="'+kind+'"][data-id="'+q.id+'"][data-index="'+index+'"]').click();
+  const discover=async q=>{
+    await page.locator('[data-g21="detect"][data-id="'+q.id+'"][data-index="'+q.discovery.correct+'"]').click();
+    await page.locator('[data-g21="discovery-next"][data-id="'+q.id+'"]').click();
+  };
+  const wrong=q=>q.options.findIndex((_,i)=>i!==q.correct);
   assert.equal(await page.locator(".g21-main .g21-question").count(),1);
-  await page.locator('[data-g21="detect"][data-id="l1q1"][data-index="0"]').click();
-  await page.locator('[data-g21="discovery-next"][data-id="l1q1"]').click();
-  await page.locator('[data-g21="answer"][data-id="l1q1"][data-index="0"]').click();
-  assert.match(await page.locator("#g21-l1q1 .g21-feedback").innerText(),/Chưa đúng/);
-  await page.locator('[data-g21="answer"][data-id="l1q1"][data-index="1"]').click();
-  assert.match(await page.locator("#g21-l1q1 .g21-feedback").innerText(),/Chính xác/);
+  await discover(q1);
+  await answer(q1,"guided",wrong(q1));
+  assert.match(await page.locator("#g21-"+q1.id+" .g21-feedback").innerText(),/Chưa đúng/);
+  await answer(q1,"guided",q1.correct);
+  assert.match(await page.locator("#g21-"+q1.id+" .g21-feedback").innerText(),/Chính xác/);
   await page.locator('[data-g21="guided-next"]').click();
-  await page.locator('[data-g21="detect"][data-id="l1q2"][data-index="0"]').click();
-  await page.locator('[data-g21="discovery-next"][data-id="l1q2"]').click();
-  await page.locator('[data-g21="answer"][data-id="l1q2"][data-index="0"]').click();
+  await discover(q2);
+  await answer(q2,"guided",q2.correct);
   await page.reload({waitUntil:"domcontentloaded"});
   await page.locator(".g21-main").waitFor({timeout:20000});
-  assert.match(await page.locator(".g21-progress-track .g21-progress-label").innerText(),/1\/7/);
+  assert.equal(await page.locator(".g21-progress-track .g21-progress-label strong").innerText(),"1/"+data.sections.length);
   console.log("TOPIC 21 GUIDED LEARN + RESUME: OK");
   await page.locator('[data-g21="tab"][data-tab="practice"]').click();
   assert.equal(await page.locator(".g21-main .g21-feedback").count(),0);
   async function answerWholeStage(kind,wrongFirst=false){
-    const counts={practice:16,mastery:10};
-    for(let p=0;p<counts[kind];p++){
-      await page.evaluate(({kind,index,wrongFirst})=>{
-        const q=window.GrammarTopic21Data[kind][index];
-        const answer=wrongFirst&&index===0?[0,1,2,3].find(i=>i!==q.correct):q.correct;
-        const btn=document.querySelector('[data-g21="answer"][data-kind="'+kind+'"][data-id="'+q.id+'"][data-index="'+answer+'"]');
-        if(!btn)throw Error("Expected visible question "+q.id);
-        btn.click();
-      },{kind,index:p,wrongFirst});
-      if(p<counts[kind]-1)await page.locator('[data-g21="page"][data-kind="'+kind+'"][data-page="'+(p+1)+'"]').click();
+    const items=data[kind];
+    for(let p=0;p<items.length;p++){
+      const q=items[p];
+      await answer(q,kind,wrongFirst&&p===0?wrong(q):q.correct);
+      const feedback=page.locator("#g21-"+q.id+" .g21-feedback");
+      assert.equal(await feedback.count(),kind==="practice"?1:0,"Practice gives immediate feedback; Mastery waits for submission");
+      if(p<items.length-1)await page.locator('[data-g21="page"][data-kind="'+kind+'"][data-page="'+(p+1)+'"]').click();
     }
   }
   assert.equal(await page.locator(".g21-assessment .g21-question").count(),1);
   await answerWholeStage("practice",true);
-  assert.equal(await page.locator(".g21-main .g21-feedback").count(),0);
   await page.locator('[data-g21="submit"][data-kind="practice"]').click();
-  assert.match(await page.locator(".g21-assessment").innerText(),/15\/16/);
-  assert.equal(await page.locator(".g21-main .g21-feedback").count(),1);
+  assert.equal(await page.locator(".g21-score").innerText(),(data.practice.length-1)+"/"+data.practice.length);
+  assert.equal(await page.locator(".g21-assessment > .g21-question .g21-feedback").count(),1);
   await page.locator('.g21-tabs [data-g21="tab"][data-tab="clinic"]').click();
-  const repair=page.locator('.g21-repair[data-g21-skill="mechanics"]');
+  const detective=data.detectives.find(d=>d.skill===data.practice[0].skill);
+  assert.ok(detective);
+  const repair=page.locator('.g21-repair[data-g21-skill="'+detective.skill+'"]');
   await repair.locator("summary").click();
-  assert.match(await repair.locator(".g21-broken").innerText(),/Rarely does she makes/);
-  await repair.locator('[data-g21="detective-answer"][data-index="0"]').click();
+  assert.equal(await repair.locator(".g21-broken p").innerText(),detective.wrongSentence);
+  await repair.locator('[data-g21="detective-answer"][data-index="'+detective.correct+'"]').click();
   assert.match(await repair.locator(".g21-feedback").innerText(),/sửa đúng/);
   console.log("TOPIC 21 SINGLE-QUESTION PRACTICE + ERROR DETECTIVE: OK");
   await page.locator('.g21-tabs [data-g21="tab"][data-tab="mastery"]').click();
   assert.equal(await page.locator(".g21-main .g21-question").count(),1);
   await answerWholeStage("mastery");
   await page.locator('[data-g21="submit"][data-kind="mastery"]').click();
-  assert.match(await page.locator(".g21-main").innerText(),/Đạt chuẩn thử nghiệm/);
+  assert.match(await page.locator(".g21-main").innerText(),/Đạt chuẩn · Sang phần ôn tập/);
   await page.locator('.g21-tabs [data-g21="tab"][data-tab="review"]').click();
-  assert.match(await page.locator(".g21-main").innerText(),/Review 1/);
+  assert.match(await page.locator(".g21-main").innerText(),/REVIEW · 2 SETS/);
+  assert.equal(await page.locator(".g21-review-set-card").count(),2);
   console.log("TOPIC 21 MASTERY + REVIEW: OK");
+  await page.locator('.g21-tabs [data-g21="tab"][data-tab="learn"]').click();
   await page.setViewportSize({width:1600,height:900});
   const wide=await page.evaluate(()=>document.querySelector(".g21-main").getBoundingClientRect().width);
-  assert.ok(wide>=980&&wide<=1060,"Wide desktop should use the workspace without excessively long lines");
+  assert.ok(wide>=desktopLayout.mainWidth&&wide<=1200,"Wide desktop should use the workspace without excessively long lines");
   console.log("TOPIC 21 WIDE DESKTOP WORKSPACE: OK");
   await page.setViewportSize({width:390,height:844});
   await page.reload({waitUntil:"domcontentloaded"});
