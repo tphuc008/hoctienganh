@@ -4,11 +4,7 @@
 const R=ExerciseRegistry,V=ExerciseValidator,E=ExerciseEngine,h=ExerciseControls.h;
 const root=document.getElementById("content"),categories=[
  {id:"listening",title:"Listening",icon:"♫",description:"Video, nghe hiểu và điền từ."},
- {id:"vocabulary",title:"Vocabulary",icon:"Aa",description:"Từ vựng, collocations và vận dụng."},
- {id:"grammar",title:"Grammar",icon:"✓",description:"Cấu trúc, ngữ pháp và luyện tập."},
- {id:"speaking",title:"Speaking",icon:"◉",description:"Câu hỏi giao tiếp và luyện nói."},
- {id:"reading",title:"Reading",icon:"≡",description:"Đọc hiểu và luyện kỹ năng đọc."},
- {id:"writing",title:"Writing",icon:"✎",description:"Viết câu, đoạn văn và bài viết."}
+ {id:"grammar",title:"Grammar",icon:"✓",description:"Cấu trúc, ngữ pháp và luyện tập."}
 ];
 let catalog=[];
 const base=new URL("./",location.href);
@@ -17,7 +13,7 @@ function verifyCatalogue(list){
  if(!Array.isArray(list))throw Error("Invalid exercise catalogue");
  const seen=new Set();
  for(const d of list){
-  if(!d||!V.id(d.id)||seen.has(d.id)||!R.skills.includes(d.skill)||typeof d.title!=="string"||typeof d.level!=="string"||!Number.isInteger(d.total)||d.total<=0||typeof d.file!=="string"||!new RegExp("^"+d.skill+"/[a-z0-9_-]+\\.json$").test(d.file))throw Error("Invalid catalogue entry");
+  if(!d||!V.id(d.id)||seen.has(d.id)||!categories.some(c=>c.id===d.skill)||typeof d.title!=="string"||typeof d.level!=="string"||!Number.isInteger(d.total)||d.total<=0||typeof d.file!=="string"||!new RegExp("^"+d.skill+"/[a-z0-9_-]+\\.json$").test(d.file))throw Error("Invalid catalogue entry");
   seen.add(d.id)
  }return list;
 }
