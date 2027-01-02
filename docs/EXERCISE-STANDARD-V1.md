@@ -27,7 +27,7 @@ A manual exercise can omit the key on objective questions (e.g. a source with no
 
 ## Layout registry
 - **focus-mode**: one question at a time, navigation map and progress.
-- **listening-split**: YouTube video or authorized audio + sections; questions on right. Timestamps optional; no invented timestamps.
+- **listening-split**: YouTube video or authorized audio + sections; questions on right. Optional answer timestamps use seconds; `time` is the start and `timeEnd` may mark the end of a range. The shared renderer shows them with released answers. Do not invent timestamps.
 - **reading-split**: passage left, questions right; independent scroll.
 - **exam-workspace**: all questions, section navigation, submit/review.
 - **speaking-practice**: cue cards, guiding clues, learner notes; record/send separately, no fabricated speaking score.
@@ -59,7 +59,7 @@ A type is not a layout. Select a template based on the learning activity, not an
 - `skill`: listening, vocabulary, grammar, reading, speaking, writing, exam.
 - `grading`: auto (verified answer keys, all items objectively scorable) or manual (no numerical score).
 - `feedback`: submit (locked after submission, separate review) or immediate (per-question check, editable until checked).
-- `media`: listening supports `{kind:"youtube",id:"11-character-video-id"}`, a relative authorized audio URL with `kind:"audio",src`, or a validated Apple Podcasts episode embed with `kind:"apple-podcasts",src`. No arbitrary HTML; timestamps in seconds.
+- `media`: listening supports `{kind:"youtube",id:"11-character-video-id"}`, a relative authorized audio URL with `kind:"audio",src`, or a validated Apple Podcasts episode embed with `kind:"apple-podcasts",src`. No arbitrary HTML; question timestamps use seconds in `time` and optional `timeEnd` for a range.
 - `passage`: array of nonempty paragraphs for reading; `sections[].notes` optional blocks `{heading,rows}` with {question-id} slots for gap-fill. Every gap occurs once. `instructions`, `source`, `clues`, `context`, `root`, `cue` optional plain text.
 - Structured public solutions use `solution:{quickReason,evidence[],reasoning,analysis:[{id,text}],examples:[{id,en,vi}],application}` (plain text, option IDs). The shared ExplanationV1 renderer receives only allowed fields after answer release. Solutions are governed by [EXPLANATION-STANDARD-V1.md](EXPLANATION-STANDARD-V1.md). Only publish authorized public keys; no protected Teacher/Lesson Plans keys in JSON. If full evidence/analysis is absent, use `explanationStatus:"needs_review"`, never fabricate an explanation. Existing explanation renderers and unlock rules remain unchanged.
 - Drafts for standalone Tutor are device-local, not account/server records. Use `LearningCore` for authenticated main-site activity. Standalone Tutor is not a substitute for the existing authenticated School/HSG or progress dashboards. Never mix the two or count manual exports in streaks. Legacy Social Media draft key and deep link are preserved.
