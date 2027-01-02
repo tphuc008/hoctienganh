@@ -1,0 +1,920 @@
+{
+  "schemaVersion": 1,
+  "id": "empower-b1-unit1a-question-forms",
+  "title": "Question Forms – Grammar Review",
+  "skill": "grammar",
+  "level": "A2–B1",
+  "template": "focus-mode",
+  "grading": "auto",
+  "feedback": "immediate",
+  "source": "Empower B1 Unit 1A",
+  "instructions": "Complete all 18 questions. Choose the correct answer or rewrite the whole question. Try each item before checking your answer.",
+  "sections": [
+    {
+      "id": "auxiliary",
+      "title": "Choose the correct auxiliary",
+      "instructions": "Part A – Multiple choice. Choose A, B, C or D.",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "mcq-single",
+          "prompt": "Why ______ your sister so quiet today?",
+          "options": [
+            {
+              "id": "a",
+              "text": "does"
+            },
+            {
+              "id": "b",
+              "text": "is"
+            },
+            {
+              "id": "c",
+              "text": "are"
+            },
+            {
+              "id": "d",
+              "text": "do"
+            }
+          ],
+          "answer": "b",
+          "explanation": "Quiet là tính từ; dùng BE. Chủ ngữ your sister số ít → is.",
+          "explanationStatus": "approved",
+          "solution": {
+            "quickReason": "Quiet là tính từ; dùng BE. Chủ ngữ your sister số ít → is.",
+            "evidence": [
+              "“your sister” là một người, số ít.",
+              "“quiet” là tính từ mô tả trạng thái; không có động từ chính nào để dùng do/does."
+            ],
+            "analysis": [
+              {
+                "id": "a",
+                "text": "Does đi với chủ ngữ số ít nhưng phải theo sau bởi động từ nguyên mẫu; quiet là tính từ."
+              },
+              {
+                "id": "b",
+                "text": "Is là dạng BE dùng cho your sister, đặt trước chủ ngữ trong câu hỏi WHY."
+              },
+              {
+                "id": "c",
+                "text": "Are là BE cho you hoặc chủ ngữ số nhiều; your sister là số ít."
+              },
+              {
+                "id": "d",
+                "text": "Do cần động từ chính và thường đi với I/you/we/they; không dùng với tính từ quiet."
+              }
+            ],
+            "examples": [
+              {
+                "id": "a",
+                "en": "Why does your sister speak so softly?",
+                "vi": "Tại sao chị/em gái bạn nói nhỏ vậy?"
+              },
+              {
+                "id": "b",
+                "en": "Why is your sister so quiet?",
+                "vi": "Tại sao chị/em gái bạn im lặng vậy?"
+              },
+              {
+                "id": "c",
+                "en": "Why are your sisters so quiet?",
+                "vi": "Tại sao các chị/em gái bạn im lặng vậy?"
+              },
+              {
+                "id": "d",
+                "en": "Why do your sisters speak so softly?",
+                "vi": "Tại sao các chị/em gái bạn nói nhỏ vậy?"
+              }
+            ],
+            "application": "So sánh: Why is he tired? (BE + tính từ) và Why does he feel tired? (DOES + động từ)."
+          }
+        },
+        {
+          "id": "q2",
+          "type": "mcq-single",
+          "prompt": "Where ______ your parents usually have dinner?",
+          "options": [
+            {
+              "id": "a",
+              "text": "are"
+            },
+            {
+              "id": "b",
+              "text": "is"
+            },
+            {
+              "id": "c",
+              "text": "do"
+            },
+            {
+              "id": "d",
+              "text": "does"
+            }
+          ],
+          "answer": "c",
+          "explanation": "Have là động từ chính; your parents số nhiều → do.",
+          "explanationStatus": "approved",
+          "solution": {
+            "quickReason": "Have là động từ chính; your parents số nhiều → do.",
+            "evidence": [
+              "“have dinner” là cụm động từ chỉ hoạt động ăn tối.",
+              "“your parents” là chủ ngữ số nhiều, câu hỏi về thói quen (usually)."
+            ],
+            "analysis": [
+              {
+                "id": "a",
+                "text": "Are không đứng trước your parents + have trong câu hỏi hiện tại đơn; have là động từ chính."
+              },
+              {
+                "id": "b",
+                "text": "Is vừa không phù hợp với chủ ngữ số nhiều vừa không hỗ trợ động từ have."
+              },
+              {
+                "id": "c",
+                "text": "Do đúng với your parents và giữ have ở dạng nguyên mẫu."
+              },
+              {
+                "id": "d",
+                "text": "Does dùng cho chủ ngữ ngôi ba số ít (your parent), không phải your parents."
+              }
+            ],
+            "examples": [
+              {
+                "id": "a",
+                "en": "Where are your parents now?",
+                "vi": "Bây giờ bố mẹ bạn ở đâu?"
+              },
+              {
+                "id": "b",
+                "en": "Where is your father now?",
+                "vi": "Bây giờ bố bạn ở đâu?"
+              },
+              {
+                "id": "c",
+                "en": "Where do your parents have lunch?",
+                "vi": "Bố mẹ bạn ăn trưa ở đâu?"
+              },
+              {
+                "id": "d",
+                "en": "Where does your mother have lunch?",
+                "vi": "Mẹ bạn ăn trưa ở đâu?"
+              }
+            ],
+            "application": "Where do they work? / Where does she work?"
+          }
+        },
+        {
+          "id": "q3",
+          "type": "mcq-single",
+          "prompt": "______ your best friend interested in sports?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Is"
+            },
+            {
+              "id": "b",
+              "text": "Does"
+            },
+            {
+              "id": "c",
+              "text": "Do"
+            },
+            {
+              "id": "d",
+              "text": "Are"
+            }
+          ],
+          "answer": "a",
+          "explanation": "Interested in diễn tả trạng thái; dùng BE. Your best friend số ít → is.",
+          "explanationStatus": "approved",
+          "solution": {
+            "quickReason": "Interested in diễn tả trạng thái; dùng BE. Your best friend số ít → is.",
+            "evidence": [
+              "“interested in sports” mô tả sở thích/trạng thái, dùng be interested in.",
+              "“your best friend” chỉ một người."
+            ],
+            "analysis": [
+              {
+                "id": "a",
+                "text": "Is đứng trước chủ ngữ số ít trong câu hỏi Yes/No dùng BE."
+              },
+              {
+                "id": "b",
+                "text": "Does chỉ đúng nếu có động từ chính như like; interested ở đây là tính từ."
+              },
+              {
+                "id": "c",
+                "text": "Do không dùng để đặt câu hỏi với be interested; your best friend cũng không hợp với do."
+              },
+              {
+                "id": "d",
+                "text": "Are dùng với you hoặc chủ ngữ số nhiều; best friend ở đây là số ít."
+              }
+            ],
+            "examples": [
+              {
+                "id": "a",
+                "en": "Is your friend interested in music?",
+                "vi": "Bạn của bạn có hứng thú với âm nhạc không?"
+              },
+              {
+                "id": "b",
+                "en": "Does your friend like music?",
+                "vi": "Bạn của bạn có thích âm nhạc không?"
+              },
+              {
+                "id": "c",
+                "en": "Do your friends like music?",
+                "vi": "Các bạn của bạn có thích âm nhạc không?"
+              },
+              {
+                "id": "d",
+                "en": "Are your friends interested in music?",
+                "vi": "Các bạn của bạn có hứng thú với âm nhạc không?"
+              }
+            ],
+            "application": "Is she interested in films? khác với Does she like films?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "question-word",
+      "title": "Choose the correct question word",
+      "instructions": "Part A – Multiple choice. Choose A, B, C or D.",
+      "questions": [
+        {
+          "id": "q4",
+          "type": "mcq-single",
+          "prompt": "A: ______ do you practise English?",
+          "context": "B: About three times a week.",
+          "options": [
+            {
+              "id": "a",
+              "text": "When"
+            },
+            {
+              "id": "b",
+              "text": "Where"
+            },
+            {
+              "id": "c",
+              "text": "Why"
+            },
+            {
+              "id": "d",
+              "text": "How often"
+            }
+          ],
+          "answer": "d",
+          "explanation": "Three times a week chỉ tần suất, không phải thời điểm.",
+          "explanationStatus": "approved",
+          "solution": {
+            "quickReason": "Three times a week chỉ tần suất, không phải thời điểm.",
+            "evidence": [
+              "“three times a week” = ba lần mỗi tuần; thông tin cần hỏi là tần suất, không phải giờ hay địa điểm."
+            ],
+            "analysis": [
+              {
+                "id": "a",
+                "text": "When hỏi thời điểm, ví dụ on Mondays hoặc at 7 p.m."
+              },
+              {
+                "id": "b",
+                "text": "Where hỏi địa điểm, ví dụ at home."
+              },
+              {
+                "id": "c",
+                "text": "Why hỏi lý do, thường trả lời với because."
+              },
+              {
+                "id": "d",
+                "text": "How often hỏi mức độ thường xuyên; three times a week trả lời trực tiếp."
+              }
+            ],
+            "examples": [
+              {
+                "id": "a",
+                "en": "When do you study?",
+                "vi": "Bạn học khi nào?"
+              },
+              {
+                "id": "b",
+                "en": "Where do you study?",
+                "vi": "Bạn học ở đâu?"
+              },
+              {
+                "id": "c",
+                "en": "Why do you study English?",
+                "vi": "Tại sao bạn học tiếng Anh?"
+              },
+              {
+                "id": "d",
+                "en": "How often do you study?",
+                "vi": "Bạn học bao lâu một lần?"
+              }
+            ],
+            "application": "How often do you exercise? — Every day."
+          }
+        },
+        {
+          "id": "q5",
+          "type": "mcq-single",
+          "prompt": "A: ______ does Linda live with?",
+          "context": "B: Her older sister.",
+          "options": [
+            {
+              "id": "a",
+              "text": "What"
+            },
+            {
+              "id": "b",
+              "text": "Who"
+            },
+            {
+              "id": "c",
+              "text": "Where"
+            },
+            {
+              "id": "d",
+              "text": "When"
+            }
+          ],
+          "answer": "b",
+          "explanation": "Her older sister là người → Who. Giữ with ở cuối câu hỏi.",
+          "explanationStatus": "approved",
+          "solution": {
+            "quickReason": "Her older sister là người → Who. Giữ with ở cuối câu hỏi.",
+            "evidence": [
+              "“Her older sister” chỉ một người.",
+              "“live with” hỏi người sống cùng; giới từ with được giữ ở cuối câu."
+            ],
+            "analysis": [
+              {
+                "id": "a",
+                "text": "What hỏi sự vật hoặc thông tin, không phải một người cụ thể trong ngữ cảnh này."
+              },
+              {
+                "id": "b",
+                "text": "Who hỏi người; Who does Linda live with? khớp her older sister."
+              },
+              {
+                "id": "c",
+                "text": "Where hỏi nơi chốn, nhưng câu hỏi còn with và câu trả lời không phải địa điểm."
+              },
+              {
+                "id": "d",
+                "text": "When hỏi thời gian; her older sister không phải mốc thời gian."
+              }
+            ],
+            "examples": [
+              {
+                "id": "a",
+                "en": "What does Linda live on?",
+                "vi": "Linda sống bằng gì?"
+              },
+              {
+                "id": "b",
+                "en": "Who does Linda work with?",
+                "vi": "Linda làm việc với ai?"
+              },
+              {
+                "id": "c",
+                "en": "Where does Linda live?",
+                "vi": "Linda sống ở đâu?"
+              },
+              {
+                "id": "d",
+                "en": "When does Linda get home?",
+                "vi": "Khi nào Linda về nhà?"
+              }
+            ],
+            "application": "Who do you study with? — My classmate."
+          }
+        }
+      ]
+    },
+    {
+      "id": "correct-question",
+      "title": "Choose the grammatically correct question",
+      "instructions": "Part A – Multiple choice. Choose A, B, C or D.",
+      "questions": [
+        {
+          "id": "q6",
+          "type": "mcq-single",
+          "prompt": "Choose the grammatically correct question.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Where does he lives?"
+            },
+            {
+              "id": "b",
+              "text": "Where is he live?"
+            },
+            {
+              "id": "c",
+              "text": "Where does he live?"
+            },
+            {
+              "id": "d",
+              "text": "Where do he live?"
+            }
+          ],
+          "answer": "c",
+          "explanation": "He → does; sau does, dùng live (không dùng lives).",
+          "explanationStatus": "approved",
+          "solution": {
+            "quickReason": "He → does; sau does, dùng live (không dùng lives).",
+            "evidence": [
+              "“he” là ngôi thứ ba số ít, nên trợ động từ của live là does.",
+              "Sau does phải dùng động từ nguyên mẫu live, không thêm -s."
+            ],
+            "analysis": [
+              {
+                "id": "a",
+                "text": "Lives đã mang -s, nhưng does đã thể hiện ngôi thứ ba số ít; phải dùng live."
+              },
+              {
+                "id": "b",
+                "text": "Is là BE, không dùng với động từ nguyên mẫu live trong câu hỏi hiện tại đơn."
+              },
+              {
+                "id": "c",
+                "text": "Does phù hợp với he; live ở dạng nguyên mẫu. Trật tự đúng: Where + does + he + live?"
+              },
+              {
+                "id": "d",
+                "text": "Do không phù hợp với he; cần does."
+              }
+            ],
+            "examples": [
+              {
+                "id": "a",
+                "en": "Where does she work?",
+                "vi": "Cô ấy làm việc ở đâu?"
+              },
+              {
+                "id": "b",
+                "en": "Where is he now?",
+                "vi": "Bây giờ anh ấy ở đâu?"
+              },
+              {
+                "id": "c",
+                "en": "Where does he study?",
+                "vi": "Anh ấy học ở đâu?"
+              },
+              {
+                "id": "d",
+                "en": "Where do they live?",
+                "vi": "Họ sống ở đâu?"
+              }
+            ],
+            "application": "He studies in Hanoi. → Where does he study? (studies → study)."
+          }
+        },
+        {
+          "id": "q7",
+          "type": "mcq-single",
+          "prompt": "Choose the grammatically correct question.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Why does she tired?"
+            },
+            {
+              "id": "b",
+              "text": "Why she is tired?"
+            },
+            {
+              "id": "c",
+              "text": "Why do she tired?"
+            },
+            {
+              "id": "d",
+              "text": "Why is she tired?"
+            }
+          ],
+          "answer": "d",
+          "explanation": "Tired là tính từ; đảo is lên trước chủ ngữ she.",
+          "explanationStatus": "approved",
+          "solution": {
+            "quickReason": "Tired là tính từ; đảo is lên trước chủ ngữ she.",
+            "evidence": [
+              "Tired là tính từ.",
+              "Câu trần thuật là She is tired. Khi hỏi WHY, đảo is lên trước she."
+            ],
+            "analysis": [
+              {
+                "id": "a",
+                "text": "Does cần động từ chính nguyên mẫu; tired là tính từ. Có thể hỏi Why does she feel tired? nếu thêm feel."
+              },
+              {
+                "id": "b",
+                "text": "Trật tự she is không đúng cho câu hỏi trực tiếp; đảo is lên trước she."
+              },
+              {
+                "id": "c",
+                "text": "Do không phù hợp với she và không thể thay BE trước tired."
+              },
+              {
+                "id": "d",
+                "text": "Is đúng cho she; trật tự Why + is + she + adjective? đúng."
+              }
+            ],
+            "examples": [
+              {
+                "id": "a",
+                "en": "Why does she feel tired?",
+                "vi": "Tại sao cô ấy cảm thấy mệt?"
+              },
+              {
+                "id": "b",
+                "en": "Why is she late?",
+                "vi": "Tại sao cô ấy đến muộn?"
+              },
+              {
+                "id": "c",
+                "en": "Why do they feel tired?",
+                "vi": "Tại sao họ cảm thấy mệt?"
+              },
+              {
+                "id": "d",
+                "en": "Why is he nervous?",
+                "vi": "Tại sao anh ấy lo lắng?"
+              }
+            ],
+            "application": "They are busy. → Why are they busy?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "match-answer",
+      "title": "Choose the question that matches the answer",
+      "instructions": "Part A – Multiple choice. Choose A, B, C or D.",
+      "questions": [
+        {
+          "id": "q8",
+          "type": "mcq-single",
+          "prompt": "A: ________________________?",
+          "context": "B: I'm a university student.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Where do you study?"
+            },
+            {
+              "id": "b",
+              "text": "What do you do?"
+            },
+            {
+              "id": "c",
+              "text": "What do you study?"
+            },
+            {
+              "id": "d",
+              "text": "When do you study?"
+            }
+          ],
+          "answer": "b",
+          "explanation": "Câu trả lời nói về công việc/vai trò hiện tại, không phải nơi hay ngành học.",
+          "explanationStatus": "approved",
+          "solution": {
+            "quickReason": "Câu trả lời nói về công việc/vai trò hiện tại, không phải nơi hay ngành học.",
+            "evidence": [
+              "“I'm a university student” nói về vai trò hiện tại: là sinh viên, không cung cấp tên trường, môn học hay thời gian."
+            ],
+            "analysis": [
+              {
+                "id": "a",
+                "text": "Where do you study? cần thông tin nơi học, ví dụ at HCMUE."
+              },
+              {
+                "id": "b",
+                "text": "What do you do? hỏi nghề nghiệp hoặc vai trò hiện tại, nên university student là câu trả lời phù hợp."
+              },
+              {
+                "id": "c",
+                "text": "What do you study? hỏi môn/ngành, ví dụ English."
+              },
+              {
+                "id": "d",
+                "text": "When do you study? hỏi thời gian học, ví dụ in the evening."
+              }
+            ],
+            "examples": [
+              {
+                "id": "a",
+                "en": "Where do you study? — At university.",
+                "vi": "Bạn học ở đâu? — Ở trường đại học."
+              },
+              {
+                "id": "b",
+                "en": "What do you do? — I'm a teacher.",
+                "vi": "Bạn làm nghề gì? — Tôi là giáo viên."
+              },
+              {
+                "id": "c",
+                "en": "What do you study? — English.",
+                "vi": "Bạn học ngành gì? — Tiếng Anh."
+              },
+              {
+                "id": "d",
+                "en": "When do you study? — In the evening.",
+                "vi": "Bạn học khi nào? — Vào buổi tối."
+              }
+            ],
+            "application": "What do you do? — I'm a student. / What do you study? — Engineering."
+          }
+        },
+        {
+          "id": "q9",
+          "type": "mcq-single",
+          "prompt": "A: ________________________?",
+          "context": "B: Because it helps me relax.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Why do you listen to music?"
+            },
+            {
+              "id": "b",
+              "text": "What kind of music do you like?"
+            },
+            {
+              "id": "c",
+              "text": "When do you listen to music?"
+            },
+            {
+              "id": "d",
+              "text": "How often do you listen to music?"
+            }
+          ],
+          "answer": "a",
+          "explanation": "Because giới thiệu lý do → hỏi bằng Why.",
+          "explanationStatus": "approved",
+          "solution": {
+            "quickReason": "Because giới thiệu lý do → hỏi bằng Why.",
+            "evidence": [
+              "Because it helps me relax đưa ra nguyên nhân của việc nghe nhạc."
+            ],
+            "analysis": [
+              {
+                "id": "a",
+                "text": "Why hỏi lý do; because trực tiếp trả lời."
+              },
+              {
+                "id": "b",
+                "text": "What kind hỏi thể loại, ví dụ pop music, không phải lý do."
+              },
+              {
+                "id": "c",
+                "text": "When hỏi thời điểm, ví dụ before bed."
+              },
+              {
+                "id": "d",
+                "text": "How often hỏi tần suất, ví dụ every day."
+              }
+            ],
+            "examples": [
+              {
+                "id": "a",
+                "en": "Why do you read books? — Because I enjoy them.",
+                "vi": "Tại sao bạn đọc sách? — Vì tôi thích đọc."
+              },
+              {
+                "id": "b",
+                "en": "What kind of music do you like? — Pop.",
+                "vi": "Bạn thích thể loại nhạc nào? — Nhạc pop."
+              },
+              {
+                "id": "c",
+                "en": "When do you listen to music? — After school.",
+                "vi": "Khi nào bạn nghe nhạc? — Sau giờ học."
+              },
+              {
+                "id": "d",
+                "en": "How often do you listen to music? — Every day.",
+                "vi": "Bạn nghe nhạc bao lâu một lần? — Mỗi ngày."
+              }
+            ],
+            "application": "Why do you watch TV? — Because it helps me unwind."
+          }
+        }
+      ]
+    },
+    {
+      "id": "yes-no",
+      "title": "Statements → Yes/No questions",
+      "instructions": "Part B – Rewrite each statement as a complete Yes/No question.",
+      "questions": [
+        {
+          "id": "q10",
+          "type": "sentence-transformation",
+          "prompt": "Your brother works from home.",
+          "answer": [
+            "Does your brother work from home?",
+            "Does your brother work from home"
+          ],
+          "explanation": "Your brother số ít → does; works → work.",
+          "explanationStatus": "approved",
+          "solution": {
+            "quickReason": "Your brother số ít → does; works → work.",
+            "evidence": [
+              "“Your brother” là ngôi ba số ít.",
+              "“works” là động từ chính, hiện tại đơn."
+            ],
+            "reasoning": "Thêm does trước chủ ngữ; bỏ -s ở works vì does đã đánh dấu ngôi thứ ba số ít. Giữ from home.",
+            "application": "My sister works in an office. → Does my sister work in an office?"
+          }
+        },
+        {
+          "id": "q11",
+          "type": "sentence-transformation",
+          "prompt": "Your classmates are interested in learning English.",
+          "answer": [
+            "Are your classmates interested in learning English?",
+            "Are your classmates interested in learning English"
+          ],
+          "explanation": "Đảo are lên trước chủ ngữ; không thêm do/does.",
+          "explanationStatus": "approved",
+          "solution": {
+            "quickReason": "Đảo are lên trước chủ ngữ; không thêm do/does.",
+            "evidence": [
+              "“are interested in” là cấu trúc BE + tính từ; subject “your classmates” số nhiều."
+            ],
+            "reasoning": "Đảo are lên trước chủ ngữ, giữ nguyên interested in learning English. Không thêm do/does vào câu có BE.",
+            "application": "Your friends are interested in music. → Are your friends interested in music?"
+          }
+        },
+        {
+          "id": "q12",
+          "type": "sentence-transformation",
+          "prompt": "She usually watches TV after dinner.",
+          "answer": [
+            "Does she usually watch TV after dinner?",
+            "Does she usually watch TV after dinner"
+          ],
+          "explanation": "She → does; watches → watch. Usually đứng trước động từ chính.",
+          "explanationStatus": "approved",
+          "solution": {
+            "quickReason": "She → does; watches → watch. Usually đứng trước động từ chính.",
+            "evidence": [
+              "“She” ngôi ba số ít; “watches” là động từ chính.",
+              "Usually chỉ tần suất và thường đứng trước động từ chính."
+            ],
+            "reasoning": "Thêm does trước she; watches → watch. Giữ usually trước watch và after dinner ở cuối.",
+            "application": "He often plays football after school. → Does he often play football after school?"
+          }
+        },
+        {
+          "id": "q13",
+          "type": "sentence-transformation",
+          "prompt": "His favourite subject is English.",
+          "answer": [
+            "Is his favourite subject English?",
+            "Is his favourite subject English",
+            "Is English his favourite subject?",
+            "Is English his favourite subject",
+            "Is his favorite subject English?",
+            "Is his favorite subject English",
+            "Is English his favorite subject?",
+            "Is English his favorite subject"
+          ],
+          "explanation": "Đảo is lên trước chủ ngữ.",
+          "explanationStatus": "approved",
+          "solution": {
+            "quickReason": "Đảo is lên trước chủ ngữ.",
+            "evidence": [
+              "“is” là động từ BE; “his favourite subject” là cụm chủ ngữ số ít."
+            ],
+            "reasoning": "Đưa is lên trước his favourite subject, giữ English làm bổ ngữ. Không cần thêm do/does.",
+            "application": "Her favourite drink is tea. → Is her favourite drink tea?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wh-questions",
+      "title": "Statements → WH-questions",
+      "instructions": "Part B – Write a question to ask about the information shown as the key word. Write the full question.",
+      "questions": [
+        {
+          "id": "q14",
+          "type": "sentence-transformation",
+          "prompt": "David lives near the city centre.",
+          "cue": "near the city centre",
+          "answer": [
+            "Where does David live?",
+            "Where does David live"
+          ],
+          "explanation": "Hỏi nơi chốn → Where; David → does + live.",
+          "explanationStatus": "approved",
+          "solution": {
+            "quickReason": "Hỏi nơi chốn → Where; David → does + live.",
+            "evidence": [
+              "“near the city centre” nói về nơi chốn; phần thông tin này sẽ được hỏi bằng Where.",
+              "David là ngôi ba số ít, lives là động từ chính."
+            ],
+            "reasoning": "Đặt Where lên đầu, thêm does + David, đổi lives thành live. Bỏ cụm nơi chốn vì đó là thông tin cần hỏi.",
+            "application": "Lucy lives next to the park. → Where does Lucy live?"
+          }
+        },
+        {
+          "id": "q15",
+          "type": "sentence-transformation",
+          "prompt": "Sarah goes to the gym twice a week.",
+          "cue": "twice a week",
+          "answer": [
+            "How often does Sarah go to the gym?",
+            "How often does Sarah go to the gym"
+          ],
+          "explanation": "Hỏi tần suất → How often; goes → go sau does.",
+          "explanationStatus": "approved",
+          "solution": {
+            "quickReason": "Hỏi tần suất → How often; goes → go sau does.",
+            "evidence": [
+              "“twice a week” = hai lần mỗi tuần, chỉ tần suất.",
+              "Sarah là ngôi ba số ít; goes là động từ chính."
+            ],
+            "reasoning": "Thay twice a week bằng How often ở đầu câu, sau đó dùng does + Sarah + go to the gym. Không dùng goes sau does.",
+            "application": "Ben plays tennis once a week. → How often does Ben play tennis?"
+          }
+        },
+        {
+          "id": "q16",
+          "type": "sentence-transformation",
+          "prompt": "Tom is tired because he has a lot of homework.",
+          "cue": "because he has a lot of homework",
+          "answer": [
+            "Why is Tom tired?",
+            "Why is Tom tired",
+            "Why's Tom tired?",
+            "Why's Tom tired"
+          ],
+          "explanation": "Hỏi lý do → Why; tired là tính từ → đảo is.",
+          "explanationStatus": "approved",
+          "solution": {
+            "quickReason": "Hỏi lý do → Why; tired là tính từ → đảo is.",
+            "evidence": [
+              "“because he has a lot of homework” đưa ra lý do.",
+              "“is tired” có BE + tính từ."
+            ],
+            "reasoning": "Đặt Why đầu câu, đảo is trước Tom, giữ tired và bỏ mệnh đề because vì đó là thông tin đang hỏi.",
+            "application": "Mia is happy because she passed the exam. → Why is Mia happy?"
+          }
+        },
+        {
+          "id": "q17",
+          "type": "sentence-transformation",
+          "prompt": "Their English class starts at 7 p.m.",
+          "cue": "at 7 p.m.",
+          "answer": [
+            "When does their English class start?",
+            "When does their English class start",
+            "What time does their English class start?",
+            "What time does their English class start"
+          ],
+          "explanation": "Hỏi thời gian → When; starts → start sau does.",
+          "explanationStatus": "approved",
+          "solution": {
+            "quickReason": "Hỏi thời gian → When; starts → start sau does.",
+            "evidence": [
+              "“at 7 p.m.” là thời điểm.",
+              "“their English class” là danh từ số ít; starts là động từ chính."
+            ],
+            "reasoning": "Dùng When hoặc What time, rồi does + their English class + start. Bỏ at 7 p.m. vì đó là thông tin cần hỏi.",
+            "application": "The lesson finishes at noon. → What time does the lesson finish?"
+          }
+        },
+        {
+          "id": "q18",
+          "type": "sentence-transformation",
+          "prompt": "Anna lives with her cousin.",
+          "cue": "her cousin",
+          "answer": [
+            "Who does Anna live with?",
+            "Who does Anna live with",
+            "Whom does Anna live with?",
+            "Whom does Anna live with",
+            "With whom does Anna live?",
+            "With whom does Anna live"
+          ],
+          "explanation": "Hỏi người sống cùng → Who; giữ with cuối câu.",
+          "explanationStatus": "approved",
+          "solution": {
+            "quickReason": "Hỏi người sống cùng → Who; giữ with cuối câu.",
+            "evidence": [
+              "“her cousin” chỉ người.",
+              "Cụm live with diễn tả sống cùng ai; Anna là ngôi ba số ít."
+            ],
+            "reasoning": "Dùng Who + does + Anna + live + with; with vẫn cần thiết để giữ nghĩa. Với cách diễn đạt trang trọng, dùng With whom does Anna live?",
+            "application": "Jack works with his brother. → Who does Jack work with?"
+          }
+        }
+      ]
+    }
+  ]
+}
