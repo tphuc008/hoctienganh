@@ -21,7 +21,7 @@ function mount(root,session,{home="./",sourceBase="./"}={}){
   if(s.notes){return s.notes.map(b=>'<div class="ex-note"><h3>'+h(b.heading)+'</h3>'+b.rows.map(row=>'<p>'+h(row).replace(/\{([a-z0-9_-]+)\}/g,(_,id)=>{
    const q=s.questions.find(x=>x.id===id),locked=session.state.submitted||session.state.checked[id];
    const marked=e.grading==="auto"&&session.state.submitted,ok=marked&&G.correct(q,session.state.answers[id]);
-   return '<span class="ex-note-blank'+(marked?(ok?" ex-correct":" ex-wrong"):"")+'" id="question-'+h(id)+'"><b>'+num(id)+'.</b> '+C.control(q,session.state.answers[id],locked)+(marked?'<span class="ex-result">'+(ok?"✓":"✕")+'</span>':"")+(marked&&session.state.review?'<strong class="ex-solution">'+h(G.answerLabel(q))+'</strong>':"")+'</span>' 
+   return '<span class="ex-note-blank'+(marked?(ok?" ex-correct":" ex-wrong"):"")+'" id="question-'+h(id)+'"><b>'+num(id)+'.</b> '+C.control(q,session.state.answers[id],locked)+(marked?'<span class="ex-result">'+(ok?"✓":"✕")+'</span>':"")+(marked&&session.state.review?'<strong class="ex-solution">'+h(G.answerLabel(q))+'</strong>'+C.timecode(q):"")+'</span>' 
   })+'</p>').join("")+'</div>').join("")}
   const items=focus?[qs[session.state.question]]:s.questions;
   return items.map(q=>C.card(q,session.state.answers[q.id],session.state,e,num(q.id))).join("");
