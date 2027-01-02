@@ -9,7 +9,7 @@
   "feedback": "submit",
   "source": "BBC Learning English · Real Easy English",
   "sourceUrl": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/241213",
-  "instructions": "Open the BBC episode link above. Listen to the conversation and answer the questions below. You may listen twice.",
+  "instructions": "Listen to the embedded episode above and answer the questions below. You may listen twice. Approximate audio timestamps will appear with each answer after you submit and reveal the answers.",
   "sections": [
     {
       "id": "s1",
@@ -34,7 +34,9 @@
               "text": "Whenever she has nothing else to do."
             }
           ],
-          "answer": "a"
+          "answer": "a",
+          "time": 30,
+          "timeEnd": 45
         },
         {
           "id": "2",
@@ -54,7 +56,9 @@
               "text": "He prefers reading about programmes first."
             }
           ],
-          "answer": "b"
+          "answer": "b",
+          "time": 45,
+          "timeEnd": 62
         },
         {
           "id": "3",
@@ -74,7 +78,9 @@
               "text": "Baking competitions."
             }
           ],
-          "answer": "a"
+          "answer": "a",
+          "time": 55,
+          "timeEnd": 68
         },
         {
           "id": "4",
@@ -94,7 +100,9 @@
               "text": "Watch only the final episode of a series."
             }
           ],
-          "answer": "b"
+          "answer": "b",
+          "time": 72,
+          "timeEnd": 98
         },
         {
           "id": "5",
@@ -114,7 +122,9 @@
               "text": "Programmes that are shown live every day."
             }
           ],
-          "answer": "a"
+          "answer": "a",
+          "time": 98,
+          "timeEnd": 112
         },
         {
           "id": "6",
@@ -134,7 +144,9 @@
               "text": "Race Across the World."
             }
           ],
-          "answer": "b"
+          "answer": "b",
+          "time": 115,
+          "timeEnd": 138
         },
         {
           "id": "7",
@@ -154,7 +166,9 @@
               "text": "Programmes about travel."
             }
           ],
-          "answer": "b"
+          "answer": "b",
+          "time": 122,
+          "timeEnd": 140
         },
         {
           "id": "8",
@@ -174,7 +188,9 @@
               "text": "It has short episodes with no competition."
             }
           ],
-          "answer": "a"
+          "answer": "a",
+          "time": 260,
+          "timeEnd": 300
         },
         {
           "id": "9",
@@ -194,7 +210,9 @@
               "text": "Understand every kind of reality TV."
             }
           ],
-          "answer": "b"
+          "answer": "b",
+          "time": 305,
+          "timeEnd": 325
         }
       ]
     },
@@ -210,7 +228,9 @@
           "wordLimit": 1,
           "answer": [
             "biscuits"
-          ]
+          ],
+          "time": 120,
+          "timeEnd": 132
         },
         {
           "id": "11",
@@ -219,7 +239,9 @@
           "wordLimit": 1,
           "answer": [
             "row"
-          ]
+          ],
+          "time": 85,
+          "timeEnd": 98
         },
         {
           "id": "12",
@@ -228,7 +250,9 @@
           "wordLimit": 1,
           "answer": [
             "sport"
-          ]
+          ],
+          "time": 58,
+          "timeEnd": 68
         },
         {
           "id": "13",
@@ -237,7 +261,9 @@
           "wordLimit": 1,
           "answer": [
             "world"
-          ]
+          ],
+          "time": 230,
+          "timeEnd": 255
         },
         {
           "id": "14",
@@ -246,7 +272,9 @@
           "wordLimit": 1,
           "answer": [
             "Denmark"
-          ]
+          ],
+          "time": 165,
+          "timeEnd": 180
         },
         {
           "id": "15",
@@ -255,7 +283,9 @@
           "wordLimit": 1,
           "answer": [
             "political"
-          ]
+          ],
+          "time": 180,
+          "timeEnd": 192
         },
         {
           "id": "16",
@@ -264,7 +294,9 @@
           "wordLimit": 1,
           "answer": [
             "subtitles"
-          ]
+          ],
+          "time": 300,
+          "timeEnd": 312
         },
         {
           "id": "17",
@@ -273,7 +305,9 @@
           "wordLimit": 1,
           "answer": [
             "Swedish"
-          ]
+          ],
+          "time": 310,
+          "timeEnd": 325
         }
       ],
       "notes": [
@@ -306,19 +340,25 @@
           "id": "18",
           "type": "true-false",
           "prompt": "Neil says he spends more time watching TV than choosing what to watch.",
-          "answer": "false"
+          "answer": "false",
+          "time": 45,
+          "timeEnd": 62
         },
         {
           "id": "19",
           "type": "true-false",
           "prompt": "Beth likes every kind of reality programme, including dating shows.",
-          "answer": "false"
+          "answer": "false",
+          "time": 122,
+          "timeEnd": 140
         },
         {
           "id": "20",
           "type": "true-false",
           "prompt": "Neil was interested in Scandinavian dramas and talked about them often.",
-          "answer": "true"
+          "answer": "true",
+          "time": 165,
+          "timeEnd": 192
         }
       ]
     }
