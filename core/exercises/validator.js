@@ -39,6 +39,7 @@ function validate(e){
    req(str(q.prompt),p+".prompt","required");
    if(q.clues!==undefined)req(strings(q.clues),p+".clues","nonempty strings");
    if(q.time!==undefined)req(Number.isFinite(q.time)&&q.time>=0,p+".time","nonnegative seconds");
+   if(q.timeEnd!==undefined){req(Number.isFinite(q.timeEnd)&&q.timeEnd>=0,p+".timeEnd","nonnegative seconds");req(Number.isFinite(q.time)&&Number.isFinite(q.timeEnd)&&q.timeEnd>q.time,p+".timeEnd","must be greater than time");}
    if(q.wordLimit!==undefined)req(Number.isInteger(q.wordLimit)&&q.wordLimit>0,p+".wordLimit","positive integer");
    if(q.type==="word-formation")req(str(q.root),p+".root","required");
    if(q.type==="trio")req(strings(q.sentences)&&q.sentences.length===3,p+".sentences","three contexts required");
