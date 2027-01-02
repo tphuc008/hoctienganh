@@ -4,16 +4,16 @@
   "title": "Question Forms – Grammar Review",
   "skill": "grammar",
   "level": "A2–B1",
-  "template": "focus-mode",
+  "template": "exam-workspace",
   "grading": "auto",
-  "feedback": "immediate",
+  "feedback": "submit",
   "source": "Empower B1 Unit 1A",
-  "instructions": "Complete all 18 questions. Choose the correct answer or rewrite the whole question. Try each item before checking your answer.",
+  "instructions": "Complete all 20 questions in both parts. You can review and change your answers before submitting the whole test. Submit once to see your total score out of 20, then select Show answers for explanations.",
   "sections": [
     {
-      "id": "auxiliary",
-      "title": "Choose the correct auxiliary",
-      "instructions": "Part A – Multiple choice. Choose A, B, C or D.",
+      "id": "multiple-choice",
+      "title": "Multiple choice",
+      "instructions": "Questions 1–10. Choose the correct answer A, B, C or D.",
       "questions": [
         {
           "id": "q1",
@@ -236,14 +236,81 @@
             ],
             "application": "Is she interested in films? khác với Does she like films?"
           }
-        }
-      ]
-    },
-    {
-      "id": "question-word",
-      "title": "Choose the correct question word",
-      "instructions": "Part A – Multiple choice. Choose A, B, C or D.",
-      "questions": [
+        },
+        {
+          "id": "q19",
+          "type": "mcq-single",
+          "prompt": "What time ______ the film start?",
+          "options": [
+            {
+              "id": "a",
+              "text": "is"
+            },
+            {
+              "id": "b",
+              "text": "do"
+            },
+            {
+              "id": "c",
+              "text": "does"
+            },
+            {
+              "id": "d",
+              "text": "are"
+            }
+          ],
+          "answer": "c",
+          "explanation": "The film là chủ ngữ số ít; start là động từ chính ở hiện tại đơn → dùng does + start.",
+          "explanationStatus": "approved",
+          "solution": {
+            "quickReason": "The film là chủ ngữ số ít; start là động từ chính ở hiện tại đơn → dùng does + start.",
+            "evidence": [
+              "“the film” là chủ ngữ ngôi ba số ít.",
+              "“start” là động từ chính chỉ hành động bắt đầu; “what time” hỏi giờ."
+            ],
+            "analysis": [
+              {
+                "id": "a",
+                "text": "Is dùng trong câu hỏi với BE, nhưng ở đây start đã là động từ chính; không thể dùng is + start."
+              },
+              {
+                "id": "b",
+                "text": "Do là trợ động từ cho I/you/we/they và chủ ngữ số nhiều; the film là số ít."
+              },
+              {
+                "id": "c",
+                "text": "Does đi với chủ ngữ ngôi ba số ít; động từ start giữ nguyên mẫu sau does."
+              },
+              {
+                "id": "d",
+                "text": "Are dùng với you hoặc chủ ngữ số nhiều và không đi trực tiếp với động từ nguyên mẫu start."
+              }
+            ],
+            "examples": [
+              {
+                "id": "a",
+                "en": "What time is the film?",
+                "vi": "Bộ phim chiếu lúc mấy giờ?"
+              },
+              {
+                "id": "b",
+                "en": "What time do the shops open?",
+                "vi": "Các cửa hàng mở cửa lúc mấy giờ?"
+              },
+              {
+                "id": "c",
+                "en": "What time does the match finish?",
+                "vi": "Trận đấu kết thúc lúc mấy giờ?"
+              },
+              {
+                "id": "d",
+                "en": "Why are the shops closed?",
+                "vi": "Tại sao các cửa hàng đóng cửa?"
+              }
+            ],
+            "application": "So sánh: What time is the meeting? (BE + danh từ) và What time does the meeting start? (DOES + động từ nguyên mẫu)."
+          }
+        },
         {
           "id": "q4",
           "type": "mcq-single",
@@ -392,14 +459,7 @@
             ],
             "application": "Who do you study with? — My classmate."
           }
-        }
-      ]
-    },
-    {
-      "id": "correct-question",
-      "title": "Choose the grammatically correct question",
-      "instructions": "Part A – Multiple choice. Choose A, B, C or D.",
-      "questions": [
+        },
         {
           "id": "q6",
           "type": "mcq-single",
@@ -547,14 +607,7 @@
             ],
             "application": "They are busy. → Why are they busy?"
           }
-        }
-      ]
-    },
-    {
-      "id": "match-answer",
-      "title": "Choose the question that matches the answer",
-      "instructions": "Part A – Multiple choice. Choose A, B, C or D.",
-      "questions": [
+        },
         {
           "id": "q8",
           "type": "mcq-single",
@@ -706,9 +759,9 @@
       ]
     },
     {
-      "id": "yes-no",
-      "title": "Statements → Yes/No questions",
-      "instructions": "Part B – Rewrite each statement as a complete Yes/No question.",
+      "id": "sentence-transformation",
+      "title": "Sentence transformation",
+      "instructions": "Questions 11–20. Write the full question. If a key word is given, ask a WH-question about that information; otherwise, turn the statement into a Yes/No question.",
       "questions": [
         {
           "id": "q10",
@@ -793,14 +846,29 @@
             "reasoning": "Đưa is lên trước his favourite subject, giữ English làm bổ ngữ. Không cần thêm do/does.",
             "application": "Her favourite drink is tea. → Is her favourite drink tea?"
           }
-        }
-      ]
-    },
-    {
-      "id": "wh-questions",
-      "title": "Statements → WH-questions",
-      "instructions": "Part B – Write a question to ask about the information shown as the key word. Write the full question.",
-      "questions": [
+        },
+        {
+          "id": "q20",
+          "type": "sentence-transformation",
+          "prompt": "Your friends play football at weekends.",
+          "answer": [
+            "Do your friends play football at weekends?",
+            "Do your friends play football at weekends",
+            "Do your friends play football on weekends?",
+            "Do your friends play football on weekends"
+          ],
+          "explanation": "Your friends là chủ ngữ số nhiều; dùng Do + chủ ngữ + động từ nguyên mẫu play.",
+          "explanationStatus": "approved",
+          "solution": {
+            "quickReason": "Your friends là chủ ngữ số nhiều; dùng Do + chủ ngữ + động từ nguyên mẫu play.",
+            "evidence": [
+              "“your friends” là chủ ngữ số nhiều.",
+              "“play” là động từ chính ở hiện tại đơn; “at weekends” nêu tần suất/thời gian."
+            ],
+            "reasoning": "Đưa do lên trước chủ ngữ your friends và giữ play ở dạng nguyên mẫu. Giữ cụm chỉ thời gian at weekends (on weekends cũng là cách diễn đạt thông dụng).",
+            "application": "Your parents watch TV every evening. → Do your parents watch TV every evening?"
+          }
+        },
         {
           "id": "q14",
           "type": "sentence-transformation",

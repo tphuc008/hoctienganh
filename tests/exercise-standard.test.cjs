@@ -46,13 +46,14 @@ test("Shared grading accepts declared variants only and separates manual scores"
  assert.equal(G.correct({type:"writing-task"},"anything"),null);
  assert.equal(G.legacyListeningCorrect({type:"fill",answers:["one-step"]},"ONE STEP"),true);
 });
-test("Engine locks checked responses, persists progress, scores only after submit, resets safely",()=>{
+test("Grammar exam keeps responses editable until the single submission, persists score and resets safely",()=>{
  const [e,d]=lesson("empower-b1-unit1a-question-forms"),store=storage(),s=E.create(e,d,store);
- assert.equal(s.submit(),false);assert.equal(s.setAnswer("q1","b"),true);assert.equal(s.check("q1"),true);
- assert.equal(s.setAnswer("q1","a"),false);assert.equal(s.summary().score,null);
- for(const q of R.questions(e).slice(1))s.setAnswer(q.id,Array.isArray(q.answer)?q.answer[0]:q.answer);
- assert.equal(s.submit(),true);assert.equal(s.summary().score,18);
- const restored=E.create(e,d,store);assert.equal(restored.summary().score,18);assert.equal(restored.state.checked.q1,true);
+ assert.equal(s.submit(),false);assert.equal(s.setAnswer("q1","b"),true);assert.equal(s.check("q1"),false);
+ assert.equal(s.setAnswer("q1","a"),true);assert.equal(s.summary().score,null);
+ assert.equal(e.template,"exam-workspace");assert.equal(e.feedback,"submit");assert.deepEqual(e.sections.map(part=>part.questions.length),[10,10]);
+ for(const q of R.questions(e))s.setAnswer(q.id,Array.isArray(q.answer)?q.answer[0]:q.answer);
+ assert.equal(s.submit(),true);assert.equal(s.summary().score,20);assert.equal(s.setAnswer("q1","a"),false);
+ const restored=E.create(e,d,store);assert.equal(restored.summary().score,20);assert.equal(restored.state.checked.q1,undefined);
  restored.reset();assert.equal(restored.summary().answered,0);
  const manual={schemaVersion:1,id:"manual-fixture",title:"Manual grading fixture",skill:"writing",level:"A2",template:"writing-practice",grading:"manual",feedback:"submit",sections:[{id:"s1",title:"Writing",questions:[{id:"q1",type:"writing-task",prompt:"Write a sentence."}]}]},m=E.create(manual,{id:manual.id,total:1},store);m.setAnswer("q1","Hello");assert.equal(m.submit(),true);assert.equal(m.summary().score,null);
 });

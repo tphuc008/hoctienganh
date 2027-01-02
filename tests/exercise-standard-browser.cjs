@@ -44,23 +44,24 @@ const {chromium}=require("playwright"),assert=require("node:assert/strict"),fs=r
   // The new Question Forms exercise covers both multiple choice and sentence transformation.
   await page.goto(base+"tutor/?exercise=empower-b1-unit1a-question-forms",{waitUntil:"domcontentloaded"});
   await page.locator('[data-answer="q1"][value="b"]').check();
-  await page.locator('[data-check="q1"]').click();await page.locator('.ev1[data-explanation-v1="1"]').waitFor();assert.equal(await page.locator(".ev1-step").count(),3);
-  assert.equal(await page.locator('[data-answer="q1"][value="a"]').isDisabled(),true);
+  assert.equal(await page.locator('[data-check]').count(),0);assert.equal(await page.locator('.ev1').count(),0);
+  assert.equal(await page.locator('[data-answer="q1"][value="a"]').isDisabled(),false);
   const grammar=require("../tutor/content/grammar/empower-b1-unit1a-question-forms.json");
   const questions=grammar.sections.flatMap(s=>s.questions);
-  assert.equal(await page.locator(".ex-map button").count(),18);
+  assert.equal(await page.locator(".ex-map button").count(),20);
   for(let i=1;i<questions.length;i++){
    const q=questions[i];await page.locator('.ex-map [data-jump="'+i+'"]').click();
    if(q.type==="mcq-single")await page.locator('input[data-answer="'+q.id+'"][value="'+q.answer+'"]').check();
    else await page.locator('input[data-answer="'+q.id+'"]').fill(q.answer[0].replace(/\?$/,""));
   }
-  await page.locator("[data-submit]").click();assert.match(await page.locator("[data-footer]").innerText(),/18 \/ 18 correct/);
-  assert.equal(await page.locator(".ev1").count(),0);await page.locator("[data-reveal]").click();assert.equal(await page.locator(".ev1-step").count(),3);
+  await page.locator("[data-submit]").click();assert.match(await page.locator("[data-footer]").innerText(),/20 \/ 20 correct/);
+  assert.equal(await page.locator(".ev1").count(),0);await page.locator("[data-reveal]").click();assert.equal(await page.locator("#question-q18 .ev1-step").count(),3);
+  await page.locator('.ex-map [data-jump="0"]').click();assert.equal(await page.locator("#question-q1 .ev1-step").count(),3);assert.equal(await page.locator('[data-answer="q1"][value="a"]').isDisabled(),true);
   await page.reload({waitUntil:"domcontentloaded"});await page.locator(".ex-map button").first().waitFor();
-  assert.match(await page.locator("[data-footer]").innerText(),/18 \/ 18 correct/);
+  assert.match(await page.locator("[data-footer]").innerText(),/20 \/ 20 correct/);
   await page.setViewportSize({width:390,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));await page.screenshot({path:process.env.EXERCISE_SCREENSHOTS?process.env.EXERCISE_SCREENSHOTS+"/grammar-mobile.png":"/tmp/exercise-grammar-mobile.png",fullPage:true});
   assert.equal(requests.length,0);
-  console.log("TUTOR: Listening and Grammar catalogue; removed routes, legacy draft, answer sheet, checking, submission, review and mobile PASS");
+  console.log("TUTOR: Listening and Grammar catalogue; removed routes, legacy draft, answer sheet, submission, review and mobile PASS");
   // Authenticated legacy main-site journeys. Mock every service call and no production credentials.
   await page.setViewportSize({width:1365,height:850});
   await page.addInitScript(()=>{
