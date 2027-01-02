@@ -5,6 +5,8 @@ const lesson=id=>{const d=catalog.find(x=>x.id===id);return [JSON.parse(read("tu
 const storage=()=>{const m=new Map();return {getItem:k=>m.get(k)||null,setItem:(k,v)=>m.set(k,v),m}};
 test("Exercise catalogue metadata, paths, types and JSON schemas are valid",()=>{
  assert.equal(new Set(catalog.map(d=>d.id)).size,catalog.length);
+ assert.ok(!catalog.some(d=>d.id==="reflexive-pronouns-sample"));
+ assert.ok(!fs.existsSync(path.join(root,"tutor/content/grammar/reflexive-pronouns-sample.json")));
  assert.deepEqual([...new Set(catalog.map(d=>d.skill))].sort(),["grammar","listening"]);
  for(const skill of ["reading","writing","speaking","vocabulary"])assert.ok(!fs.existsSync(path.join(root,"tutor/content",skill)), "Removed skill must not remain in Tutor content: "+skill);
  for(const d of catalog){const [e]=lesson(d.id);assert.deepEqual(V.validate(e),[]);assert.equal(e.id,d.id);assert.equal(e.skill,d.skill);assert.equal(e.title,d.title);assert.equal(e.level,d.level);assert.equal(R.questions(e).length,d.total)}
@@ -22,7 +24,7 @@ test("TV shows replacement preserves 20 IDs, sections, source and auto grading",
  session.setAnswer("19","true");const draft=JSON.parse(store.getItem(d.legacyDraft.key));assert.equal(draft.answers["19"],"T");assert.equal(draft.answers["1"],"C");assert.equal(session.summary().score,null);
 });
 test("Validator rejects invalid answers, duplicate IDs, missing evidence media and manual keys",()=>{
- const [base]=lesson("reflexive-pronouns-sample");
+ const [base]=lesson("empower-b1-unit1a-question-forms");
  const update=fn=>{const x=structuredClone(base);fn(x);return V.validate(x)};
  assert.ok(update(x=>x.sections[0].questions[0].answer="missing").length);
  assert.ok(update(x=>x.sections[0].questions[1].id="q1").length);
@@ -45,16 +47,17 @@ test("Shared grading accepts declared variants only and separates manual scores"
  assert.equal(G.legacyListeningCorrect({type:"fill",answers:["one-step"]},"ONE STEP"),true);
 });
 test("Engine locks checked responses, persists progress, scores only after submit, resets safely",()=>{
- const [e,d]=lesson("reflexive-pronouns-sample"),store=storage(),s=E.create(e,d,store);
- assert.equal(s.submit(),false);assert.equal(s.setAnswer("q1","c"),true);assert.equal(s.check("q1"),true);
+ const [e,d]=lesson("empower-b1-unit1a-question-forms"),store=storage(),s=E.create(e,d,store);
+ assert.equal(s.submit(),false);assert.equal(s.setAnswer("q1","b"),true);assert.equal(s.check("q1"),true);
  assert.equal(s.setAnswer("q1","a"),false);assert.equal(s.summary().score,null);
- s.setAnswer("q2","themselves");s.setAnswer("q3","a");assert.equal(s.submit(),true);assert.equal(s.summary().score,3);
- const restored=E.create(e,d,store);assert.equal(restored.summary().score,3);assert.equal(restored.state.checked.q1,true);
+ for(const q of R.questions(e).slice(1))s.setAnswer(q.id,Array.isArray(q.answer)?q.answer[0]:q.answer);
+ assert.equal(s.submit(),true);assert.equal(s.summary().score,18);
+ const restored=E.create(e,d,store);assert.equal(restored.summary().score,18);assert.equal(restored.state.checked.q1,true);
  restored.reset();assert.equal(restored.summary().answered,0);
  const manual={schemaVersion:1,id:"manual-fixture",title:"Manual grading fixture",skill:"writing",level:"A2",template:"writing-practice",grading:"manual",feedback:"submit",sections:[{id:"s1",title:"Writing",questions:[{id:"q1",type:"writing-task",prompt:"Write a sentence."}]}]},m=E.create(manual,{id:manual.id,total:1},store);m.setAnswer("q1","Hello");assert.equal(m.submit(),true);assert.equal(m.summary().score,null);
 });
 test("Changed content cannot silently reuse old draft; storage failure remains local",()=>{
- const [e,d]=lesson("reflexive-pronouns-sample"),store=storage(),s=E.create(e,d,store);s.setAnswer("q1","b");const changed=structuredClone(e);changed.sections[0].questions[0].prompt+="!";
+ const [e,d]=lesson("empower-b1-unit1a-question-forms"),store=storage(),s=E.create(e,d,store);s.setAnswer("q1","b");const changed=structuredClone(e);changed.sections[0].questions[0].prompt+="!";
  assert.equal(E.create(changed,d,store).summary().answered,0);
  const failed=E.create(e,d,{getItem(){throw Error("blocked")},setItem(){throw Error("blocked")}});
  failed.setAnswer("q1","b");assert.equal(failed.summary().saved,false);assert.equal(failed.summary().answered,1);

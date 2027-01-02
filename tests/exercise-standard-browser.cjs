@@ -21,8 +21,9 @@ const {chromium}=require("playwright"),assert=require("node:assert/strict"),fs=r
   await page.locator(".skill[href=\"#grammar\"]").click();
   await page.locator(".exercise").first().waitFor();
   const grammarTitles=await page.locator(".exercise h3").allTextContents();
-  for(const title of ["Question Forms – Grammar Review","Reflexive pronouns · Bài mẫu"])assert.ok(grammarTitles.includes(title));
-  for(const id of ["daily-life-vocabulary-sample","weekend-reading-sample","daily-routines-speaking-sample","weekend-writing-sample"]){
+  assert.ok(grammarTitles.includes("Question Forms – Grammar Review"));
+  assert.ok(!grammarTitles.includes("Reflexive pronouns · Bài mẫu"));
+  for(const id of ["daily-life-vocabulary-sample","weekend-reading-sample","daily-routines-speaking-sample","weekend-writing-sample","reflexive-pronouns-sample"]){
    await page.goto(base+"tutor/?exercise="+id,{waitUntil:"domcontentloaded"});await page.locator(".empty-state[role=alert]").waitFor();assert.match(await page.locator(".empty-state").innerText(),/Không tìm thấy bài tập/);
   }
   await page.evaluate(()=>localStorage.setItem("eph:standalone:social-media:c1KFqXL0I0Q:v1",JSON.stringify({answers:{"1":"C","10":"bored","18":"F"},active:0})));
@@ -40,16 +41,11 @@ const {chromium}=require("playwright"),assert=require("node:assert/strict"),fs=r
   await page.reload({waitUntil:"domcontentloaded"});await page.locator(".ex-map button").first().waitFor();assert.match(await page.locator("[data-progress]").innerText(),/5 \/ 20/);
   assert.equal(requests.length,0,"Tutor must not contact production database");
   await page.screenshot({path:process.env.EXERCISE_SCREENSHOTS?process.env.EXERCISE_SCREENSHOTS+"/listening.png":"/tmp/exercise-listening.png"});
-  await page.goto(base+"tutor/?exercise=reflexive-pronouns-sample",{waitUntil:"domcontentloaded"});await page.locator('[data-answer="q1"]').first().waitFor();
-  await page.locator('[data-answer="q1"][value="c"]').check();await page.locator('[data-check="q1"]').click();assert.match(await page.locator(".ex-result").innerText(),/Correct/);
-  assert.equal(await page.locator('[data-answer="q1"][value="a"]').isDisabled(),true);
-  await page.locator("[data-next]").click();await page.locator('[data-answer="q2"]').fill("themselves");await page.locator('[data-check="q2"]').click();
-  await page.locator("[data-next]").click();await page.locator('[data-answer="q3"][value="a"]').check();await page.locator("[data-submit]").click();
-  assert.match(await page.locator("[data-footer]").innerText(),/3 \/ 3 correct/);
   // The new Question Forms exercise covers both multiple choice and sentence transformation.
   await page.goto(base+"tutor/?exercise=empower-b1-unit1a-question-forms",{waitUntil:"domcontentloaded"});
   await page.locator('[data-answer="q1"][value="b"]').check();
   await page.locator('[data-check="q1"]').click();await page.locator('.ev1[data-explanation-v1="1"]').waitFor();assert.equal(await page.locator(".ev1-step").count(),3);
+  assert.equal(await page.locator('[data-answer="q1"][value="a"]').isDisabled(),true);
   const grammar=require("../tutor/content/grammar/empower-b1-unit1a-question-forms.json");
   const questions=grammar.sections.flatMap(s=>s.questions);
   assert.equal(await page.locator(".ex-map button").count(),18);
